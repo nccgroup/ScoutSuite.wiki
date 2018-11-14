@@ -1,1 +1,1 @@
-Welcome to the ScoutSuite wiki!
+Welcome to the Scout Suite wiki!
