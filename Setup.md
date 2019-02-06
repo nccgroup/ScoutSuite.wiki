@@ -1,18 +1,18 @@
 # Requirements
 
-1. python (see https://travis-ci.org/nccgroup/Scout Suite for a list of supported versions)
+1. python
 2. python-pip
 
 # Installation from pip
 
 ```
-$ pip install awsScout Suite
+$ pip install scoutsuite
 ```
 
 # Installation from Git
 
 ```
-$ git clone https://github.com/nccgroup/Scout Suite
+$ git clone https://github.com/nccgroup/ScoutSuite
 $ cd Scout Suite
 $ pip install -r requirements.txt
 $ python setup.py install
