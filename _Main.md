@@ -14,6 +14,6 @@ Run the tool
 `Scout (<provider> e.g. aws) (--profile <profile-name>)`
 Browse the HTML report that is automatically open in the default web browser
 ## Advanced usage
-Generate a list of trusted IP ranges
-Generate a custom ruleset
-Provide Scout Suite with the custom ruleset and trusted IP ranges
+1. Generate a list of trusted IP ranges
+2. Generate a custom ruleset
+3. Provide Scout Suite with the custom ruleset and trusted IP ranges
