@@ -38,11 +38,11 @@ In the event that you used an different attribute than name, for example, `offic
 $ Scout Suite --ip-ranges ip-ranges-demo.json --ip-ranges-name-key office_name
 ```
 
-![](https://github.com/nccgroup/Scout Suite/wiki/images/Scout Suite-cidr-name-display-001.png)
+![](https://github.com/nccgroup/Scout2/wiki/images/Scout2-cidr-name-display-001.png)
 
 The screenshot above illustrates that the name of the CIDR is displayed next to each security group's IP grant.
 
-![](https://github.com/nccgroup/Scout Suite/wiki/images/Scout Suite-cidr-name-display-002.png)
+![](https://github.com/nccgroup/Scout2/wiki/images/Scout2-cidr-name-display-002.png)
 
 When an unknown CIDR is found, the `Unknown CIDR` caption is added to the report, which facilitates detection of EC2 security group rules that whitelist network traffic from untrusted IP ranges.
 
@@ -50,7 +50,7 @@ When an unknown CIDR is found, the `Unknown CIDR` caption is added to the report
 
 To ease review of security groups, it is possible to enable custom rules that flag security groups with rules authorizing network traffic from undocumented CIDRs. The following screenshot illustrates how to enable one of these rules via the [Scout Suite Ruleset Generator]().
 
-![](https://github.com/nccgroup/Scout Suite/wiki/images/Scout Suite-rulesetgenerator-008.png)
+![](https://github.com/nccgroup/Scout2/wiki/images/Scout Suite-rulesetgenerator-008.png)
 
 With this custom ruleset and the list of trusted CIDRs, it is then possible to run Scout Suite with the following command. This will result in not only documenting the CIDRs, but creating a new entry in the EC2 dashboard to list only security groups that have an CIDR grant referencing an unknown CIDR.
 
@@ -58,5 +58,5 @@ With this custom ruleset and the list of trusted CIDRs, it is then possible to r
 $ Scout Suite --ip-ranges my-ip-ranges.json --ruleset my-ruleset.json
 ```
 
-![](https://github.com/nccgroup/Scout Suite/wiki/images/Scout Suite-unknown-cidr-dashboard.png)
+![](https://github.com/nccgroup/Scout2/wiki/images/Scout Suite-unknown-cidr-dashboard.png)
 
