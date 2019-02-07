@@ -1,4 +1,4 @@
-![](https://github.com/nccgroup/Scout2/wiki/images/scout2-dashboard-head.png)
+![](https://user-images.githubusercontent.com/17322874/52416892-a7424d00-2ab8-11e9-89fd-1010267ef2fb.png)
 
 # What is Scout Suite?
 
