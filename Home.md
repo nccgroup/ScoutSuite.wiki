@@ -12,12 +12,12 @@ Assuming access to the desired APIs has already been configured on a machine (_e
 
 1. Install Scout Suite
 ```
-pip install scoutsuite
+$ pip install scoutsuite
 ```
 
 2. Run the tool
 ```
-Scout(<provider> e.g. aws) (--profile <profile-name>)
+$ Scout (<provider> e.g. aws) (--profile <profile-name>)
 ```
 
 3. Browse the HTML report that open automatically in the default web browser
