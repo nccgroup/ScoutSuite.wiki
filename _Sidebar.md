@@ -10,4 +10,4 @@
   * [Create a new rule](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-new-rule)
   * [Fetch a new service](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-fetch-configuration-for-a-new-service-or-resource)
   * [Display a new resource](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-custom-partial-for-new-resources)
-* FAQ
+* [FAQ](https://github.com/nccgroup/ScoutSuite/wiki/FAQ)
