@@ -10,7 +10,7 @@ The Scout Suite HTML report is the UI that may be used to create a list of excep
 
 The first step is to click on this dashboard element to display the list of resources flagged by the rule. In this case, only one IAM group is not compliant. After clicking on the IAM group inline policy details, we see that one statement is a combination of "Allow" and "NotAction", as illustrated below.
 
-![](https://github.com/nccgroup/Scout2/wiki/images/Scout2-exceptions-002.png)
+![](https://github.com/nccgroup/Scout2/wiki/images/scout2-exceptions-002.png)
 
 Clicking on the DOM element highlighted in red will cause a JavaScript box to be displayed, asking whether this resource should be added to the list of exceptions for this particular rule.
 
