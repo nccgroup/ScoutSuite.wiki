@@ -1,6 +1,6 @@
 **TL;DR:**
 
-  1. **If you're able to use the AWS CLI, Scout Suite should "just run".**
+  1. **In the case of AWS, if you're able to use the AWS CLI, Scout Suite should "just run".**
   2. **If you use profile names, just use the `--profile` argument when running Scout Suite.**
 
 # Introduction
@@ -10,7 +10,7 @@ Scout Suite was designed to work seamlessly on machines used to make AWS API cal
 1. Developer machines configured to use the AWS CLI or any other tool based on AWS official SDKs.
 2. EC2 instances
 
-In the following section, we will discuss in further details various configurations 
+In the following section, we will discuss in further details various configurations for AWS
 
 # Option: AWS credentials file
 
