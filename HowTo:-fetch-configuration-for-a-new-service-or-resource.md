@@ -20,7 +20,7 @@ This wiki page documents how the scope of Scout Suite may be increased, to add s
 
 **Note that the name of the resources in the Scout Suite data structure should be in snake case and plural, *i.e.* functions, db_subnet, resource_arns, ...**
 
-In this example, the following payload was added in the ```compute``` service group, as can be seen at https://github.com/nccgroup/Scout Suite/commit/ed001c6408aaadca5b9445accf50adef3816c0d5#diff-d3ca4ab2899d83e6eb513318af837b8d.
+In this example, the following payload was added in the ```compute``` service group, as can be seen at https://github.com/nccgroup/Scout2/commit/ed001c6408aaadca5b9445accf50adef3816c0d5#diff-d3ca4ab2899d83e6eb513318af837b8d.
 ```
         "awslambda": {
             "resources": {
