@@ -35,7 +35,7 @@ In this example, the following payload was added in the ```compute``` service gr
 
 This metadata file is used at runtime for the following tasks:
 * Determine the list of all resources that must be fetched.
-* Update the HTML report navigatiob bar.
+* Update the HTML report navigation bar.
 
 ***Note that changes to this files are not reflected after a ```--local``` run.***
 
