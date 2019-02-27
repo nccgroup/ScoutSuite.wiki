@@ -24,6 +24,15 @@ Some rules require parameters, which provides the following advantages:
 1. A rule definition may be referenced multiple times in the ruleset, with only its arguments' values changing.
 2. Rules that require environment-specific values, such as IP addresses or security group IDs are defined identically for any Scout Suite user.
 
+The screenshot below illustrates how a parameterized rule typically looks like in the json file.
+
+In this example, the rule takes two arguments:
+
+1. The friendly/display name for the type of instances; in this case, "beefy".
+2. The list of EC2 instance types considered as "beefy", each value separated by a comma.
+
+![image](https://user-images.githubusercontent.com/17322874/53531439-3b547280-3ac1-11e9-9ed8-f831164714de.png)
+
 # Step 4: Run Scout Suite using the new ruleset
 
 With the new ruleset created, you may use pass it to Scout Suite using the `--ruleset` command line argument, as illustrated below.
