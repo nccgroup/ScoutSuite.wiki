@@ -1,6 +1,6 @@
 # Introduction
 
-Scout Suite provides a default set of rules that the authors have chosen to be the best compromise between breadth of coverage and a minimum number of false positives. While this default ruleset provides many insights into the configuration of AWS environments, using a custom ruleset will provide significantly improved value. We strongly recommend frequent users of the tool generate their own set of rules.
+Scout Suite provides a default set of rules that the authors have chosen to be the best compromise between breadth of coverage and a minimum number of false positives. While this default ruleset provides many insights into the configuration of AWS, GCP and Azure environments, using a custom ruleset will provide significantly improved value. We strongly recommend frequent users of the tool generate their own set of rules.
 
 # Step 1: Clone an existing ruleset
 Cloning an existing ruleset is recommended to provide you with the base structure needed for the addition or subtraction of rules.
@@ -9,11 +9,13 @@ Cloning an existing ruleset is recommended to provide you with the base structur
 
 # Step 2: Enable / Disable rules
 
-You can enable or disable rules by giving the value of true or false, respectively, to the field `"enabled":`.
+You can enable or disable rules by giving the value of `true` or `false`, respectively, to the field `"enabled":`. A rule with this value set to to `false` will not appear in any of the dashboards and subsequently you won't be able to click on it to have the culprit highlighted, however the data may still be available if you navigate to the proper page of the report. 
 
 # Step 3: Modify the level associated with the rule
 
-For each rule, the level (_i.e._ warning or danger) may be specified by entering either warning or danger next to the field `"level":`.
+For each rule, the level (_i.e._ warning or danger) may be specified by entering either warning or danger next to the field `"level":`. This field affects the coloration of the triggered findings in order to signify varying levels of importance to the user reading the report.
+
+![image](https://user-images.githubusercontent.com/17322874/53531220-a0f42f00-3ac0-11e9-9307-bfdc265c3914.png)
 
 ### Configure parameterized rules
 
