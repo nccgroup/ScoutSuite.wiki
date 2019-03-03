@@ -1,0 +1,79 @@
+** *****DISCLAIMER: This article is a draft and does not reflect the current architecture of Scout Suite.***** **
+
+# Table of contents
+
+* [Introduction](#introduction)
+* [The big picture](#the-big-picture)
+  * [Resources](#resources)
+  * [CompositeResources](#compositeresources)
+  * [Facade](#facade)
+  * [Putting all this together](#Putting-all-this-together)
+* [AWS](#aws)
+  * [AWSResources](#AWSResources)
+  * [AWSCompositeResources](#AWSCompositeResources)
+* [Azure (TODO)](#azure-todo)
+* [GCP (TODO)](#gcp-todo)
+
+# Introduction
+One important component of Scout Suite is the resources configurations fetching. The rules system is based entirely on analyzing those configurations. This article aims to be a comprehensive documentation of that component's architecture. The first section will discuss about the architecture shared between the providers. The three subsequent sections will address the provider-specific architecture, respectively for Amazon Web Services (AWS), Azure and Google Cloud Platform (GCP).
+
+# The big picture
+
+First of all, it is important to know that the architecture is loosely based on the [composite pattern](https://sourcemaking.com/design_patterns/composite). We chose this pattern because a cloud infrastructure is a hierarchical structure. For example, for AWS, you have regions, which have virtual private networks (VPCs), which have virtual machines, which have volumes, and so on. There are two main classes you should know about: `Resources` and `CompositeResources`. The following UML diagram shows the relationship between `Resources` and `CompositeResources`.
+
+<p align="center">
+    <img align="center" src="https://i.imgur.com/84hKP8x.png" alt="Resources and CompositeResources UML" width="450px"/>
+</p>
+
+## Resources
+`Resources` is the base class of the hierarchical structure. Everything is basically a `Resources`. The `Resources` class inherits the `dict` class. Instances of a given type of resources are stored within the internal dictionary, with instance ids as keys and instance configurations (which may store other nested resources) as values.
+
+## CompositeResources
+`CompositeResources` represents a node in the hierarchical structure. As inherited from `Resources`, it may still store instances of a given type of resources internally, but also stores some kind of nested resources referred to as its 'children'.
+
+## Facade
+
+`Resources` and `CompositeResources` communicate with their provider API through a facade. The methods should be scoped by services. 
+
+## Putting all this together
+Every provider should have its own implementation of `Resources` and `CompositeResources`. The `Resources` implementation could technically be empty, and that's fine. We added this layer of separation to prevent having the topmost classes polluted with provider-specific alternatives.
+
+Let's look at a fictional provider called *Super Cloud Services* (SCC). Here's a bit of info about our imaginary provider:
+* It has a service called `Super Cloud Computers`
+* Resources are scoped by `Server Centers`
+* `Super Cloud Computers` are scoped by `Virtual Private Network`
+* `Super Cloud Computers` each have `Images` and `Volumes`
+* `Server Centers` and `VPCs` could have other resources
+
+Our structure would look like that:
+
+<p align="center">
+    <img align="center" src="https://i.imgur.com/Kk1W8SJ.png" alt="Resources and CompositeResources UML" width="550px"/>
+</p>
+
+Here's a few comments on the diagram above:
+* We have specializations of both `Resources` and `CompositeResources`: `SCSResources` and `SCSCompositeResources`
+* `ServerCenter` implements `SCSCompositeResource`. It is an abstract class which takes care of fetching all the server centers, and then fetches children in each server center
+* `SuperCloudComputerService` inherits `ServerCenter` and registers `VPCS` in the children attribute.
+* `VPCS` is a composite and has `SuperCloudComputer` in its children attribute
+* `SuperCloudComputer` is also a composite and has `Snapshots` and `Volumes` in its children attribute
+* `Snapshots` and `Volumes` are resources
+* The facade is not displayed, but we can assume we have some kind of `SCSFacade`, and the resources communicate with it to fetch the resources
+
+# AWS
+
+## AWSResources
+
+`AWSResources` is a pretty straightforward implementation of `Resources`. The only thing we added is the `scope` attribute. This attribute tells the object where the resources are located (for example, a scope could be defined by a region and a VPC id).
+
+## AWSCompositeResources
+
+`AWSCompositeResources` implements `CompositeResources`. Classes extending `AWSCompositeResources` should define a `_children` attribute which consists of a list of tuples describing the children. The tuples are expected to respect the following format: (<child_class>, <child_name>). The child_name is used by indicates the name under which the child will be stored in the parent object.
+
+# Azure (TODO)
+
+To be written by [@misg](https://github.com/misg).
+
+# GCP (TODO)
+
+To be written by [@remi05](https://github.com/remi05).
