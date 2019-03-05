@@ -40,53 +40,8 @@ In this configuration, users may now run the AWS CLI and choose the pair of cred
 
 # Option: AWS credentials file with MFA
 
-If MFA-protected API access has been enabled in your account, use of the access key ID and secret key may be limited to several actions until STS credentials have been obtained. To facilitate generation of STS credentials, Scout Suite supports reading the MFA device serial number from the AWS credentials file. The MFA device serial (ARN) may be specified using the `mfa_serial` or `aws_mfa_serial` keyword, as illustrated below.
-
-```
-[default]
-aws_access_key_id = AKIA...
-aws_secret_access_key = foobar
-[profile1]
-aws_access_key_id = AKIA...
-aws_secret_access_key = foobar1
-aws_mfa_serial = arn:...
-[profile2]
-aws_access_key_id = AKIA...
-aws_secret_access_key = foobar2
-mfa_serial = arn:...
-```
-
-In this case, Scout Suite will automatically prompt for the MFA code at runtime if generation of new STS credentials is necessary.
-
-```
-$ Scout Suite.py --profile profile1
-Saved STS credentials expired on 2017-11-06 01:13:14+00:00
-Enter your MFA code (or 'q' to abort): 
- 123456
-Connecting to AWS sts...
-Fetching S3 config...
-```
-
-The underlying library, opinel, would actually modify the credentials file as follow: the long-lived AKIA access key and its associated profile will be renamed with the original profile name appended by `-nomfa`, and the STS short lived credentials stored as `profile1`.
-
-```
-[default]
-aws_access_key_id = AKIA...
-aws_secret_access_key = foobar
-[profile1]
-aws_access_key_id = ASIA...
-aws_secret_access_key = foobartmp1
-aws_session_token = tmpsessiontoken
-expiration = some_time
-[profile2]
-aws_access_key_id = AKIA...
-aws_secret_access_key = foobar2
-mfa_serial = arn:...
-[profile1-nomfa]
-aws_access_key_id = AKIA...
-aws_secret_access_key = foobar1
-aws_mfa_serial = arn:...
-```
+If MFA-protected API access has been enabled in your account, use of the access key ID and secret key may be limited to several actions until STS credentials have been obtained. Please consult [this page](https://aws.amazon.com/premiumsupport/knowledge-center/authenticate-mfa-cli/) in order to 
+configure MFA authentication through the management of session tokens.
 
 # Option: AWS credentials file with roles
 
@@ -121,12 +76,3 @@ When run from an EC2 instance with an IAM role, Scout Suite will use the role's 
 ```
 $ Scout Suite
 ```
-
-# Option: CSV file
-
-If an IAM user downloaded their AWS API key in a CSV file, Scout Suite may read these directly from the file using the `--csv-credentials` argument.
-
-```
-$ Scout Suite --csv-credentials <CREDENTIALS.CSV>
-```
-
