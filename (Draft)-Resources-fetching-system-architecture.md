@@ -33,7 +33,9 @@ First of all, it is important to know that the architecture is loosely based on 
 
 ## Facade
 
-`Resources` and `CompositeResources` communicate with their provider API through a facade. The methods should be scoped by services. 
+`Resources` and `CompositeResources` communicate with their provider API through a facade. The methods should be scoped by services. For example, this means all the methods related to _EC2_ should be under the [`EC2Facade`](https://github.com/nccgroup/ScoutSuite/blob/refactoring/resource-configs/ScoutSuite/providers/aws/facade/ec2.py).
+
+Also, it is important to reduce the number of API calls to prevent being throttled. In order to do so, it is sometimes wise to cache some data. For example, some resources are categorized by VPC, but the API does not allow to specify a VPC, so it returns the data for a whole region. If we were to make an APIK call for each VPC, we would pull the same data multiple times. Instead, we cache the whole region the first time we make the call.
 
 ## Putting all this together
 Every provider should have its own implementation of `Resources` and `CompositeResources`. The `Resources` implementation could technically be empty, and that's fine. We added this layer of separation to prevent having the topmost classes polluted with provider-specific alternatives.
