@@ -47,7 +47,27 @@ TODO
 
 # Services
 
-TODO
+The services file is where you register all your services, hence the name. For our provider, it will look something like this:
+
+```py
+class NSFWServicesConfig(BaseServicesConfig):
+
+    def __init__(self, credentials: NSFWCredentials= None, **kwargs):
+        super(NSFWServicesConfig, self).__init__(credentials)
+
+        # This is where you would instantiate your provider's client library facade. You can then inject it into your services.
+        facade = NSFWFacade(credentials)
+
+        # Here, you register your services. The three following services are fictional.
+        self.sqldatabase = Databases(facade)
+        self.network = Networks(facade)
+        self.virtualmachines = VirtualMachines(facade)
+
+    # This is used by the base class
+    def _is_provider(self, provider_name):
+        return provider_name == 'nsfw'
+
+```
 
 # Metadata
 
