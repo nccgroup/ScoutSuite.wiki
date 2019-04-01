@@ -59,8 +59,10 @@ class NSFWServicesConfig(BaseServicesConfig):
         facade = NSFWFacade(credentials)
 
         # Here, you register your services. The three following services are fictional.
-        self.sqldatabase = Databases(facade)
-        self.network = Networks(facade)
+        # By convention, the services should not call the provider client library directly,
+        # they should instead go through a facade.
+        self.sqldatabases = SQLDatabases(facade)
+        self.nosqldatabases = NoSQLDatabases(facade)
         self.virtualmachines = VirtualMachines(facade)
 
     # This is used by the base class
@@ -70,5 +72,49 @@ class NSFWServicesConfig(BaseServicesConfig):
 ```
 
 # Metadata
+
+What Scout does is basically pulling data and putting it into a big data structure. It then generates an HTML report, so you can view the data structure in a nice format. The `metadata.json` file tells the UI what your data structure looks like, so it can display it.
+
+For our provider, it would look like this:
+```js
+{
+  // You can group similar services at this level. This will be reflected by one dropdown menu in the report.
+  "databases": { 
+
+     // This represents one service type. It is reflected by a sub-dropdown in the main dropdown menu.
+    "sqldatabases": {
+
+      // Those are the resources nested inside 
+      "resources": {
+        "databaseserver": {
+
+          // _cols_ tells the UI how many columns it should display for this specific resource.
+          // One column should be used for summaries, external surface attack reports, etc. 
+          // Two columns should be used for most resource types. The left column displays a list of the instances
+          // of this specific resource type, the right column shows the details of each instance.
+          "cols": 2,
+          // _path_ is the path of the resource in the data structure. This will be the handlebarsjs context (https://handlebarsjs.com/execution.html) of the page in the report.
+          "path": "services.sqldatabase.databaseserver"
+        },
+        "snapshots": {
+          "cols": 2,
+          "path": "services.sqldatabase.snapshots"
+        }
+      },
+      "nosqldatabases": {
+        "resources": {
+             // etc.
+          }
+        }
+      }
+    }
+  },
+  "cloudcomputing": {
+    "virtualmachines": {
+      // etc.
+    }
+  }
+}
+```
 
 # Provider implementation checklist
