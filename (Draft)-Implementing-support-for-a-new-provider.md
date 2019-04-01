@@ -29,6 +29,7 @@ In the following sections, we will dive deep into each of these files.
 # Authentication strategy
 The authentication strategy is a class that must, given some arguments, return credentials necessary to authenticate to the API client. It is used in the `run_scan` method.
 
+This is what `authentication_strategy.py` should look like:
 ```py
 class NSFWAuthenticationStrategy(AuthenticationStrategy):
 
@@ -36,6 +37,9 @@ class NSFWAuthenticationStrategy(AuthenticationStrategy):
         # You should get the credentials here and return them.
         return credentials
 ```
+
+You also need to register your new authentication strategy in the `_strategies` dictionary found in the `providers\base\authentication_strategy_factory.py` file. Otherwise, you will get an `InvalidAuthenticationStrategyException`.
+
 
 # Provider
 
