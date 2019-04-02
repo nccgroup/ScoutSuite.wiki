@@ -15,7 +15,7 @@
 * [GCP (TODO)](#gcp-todo)
 
 # Introduction
-One important component of Scout Suite is the resources configurations fetching. The rules system is based entirely on analyzing those configurations. This article aims to be a comprehensive documentation of that component's architecture. The first section will discuss about the architecture shared between the providers. The three subsequent sections will address the provider-specific architecture, respectively for Amazon Web Services (AWS), Azure and Google Cloud Platform (GCP).
+One important component of Scout Suite is the resource configurations fetcher. The rule system is based entirely on analyzing those configurations. This article aims to be a comprehensive documentation of that component's architecture. The first section will discuss about the architecture shared between the providers. The three subsequent sections will address the provider-specific architecture, respectively for Amazon Web Services (AWS), Azure and Google Cloud Platform (GCP).
 
 # The big picture
 
@@ -26,7 +26,7 @@ First of all, it is important to know that the architecture is loosely based on 
 </p>
 
 ## Resources
-`Resources` is the base class of the hierarchical structure. Everything is basically a `Resources`. The `Resources` class inherits the `dict` class. Instances of a given type of resources are stored within the internal dictionary, with instance ids as keys and instance configurations (which may store other nested resources) as values.
+`Resources` is the base class of the hierarchical structure. Everything is basically `Resources`. This `Resources` class inherits from the `dict` class. Instances of a given type of resources are stored within the internal dictionary, with instance ids as keys and instance configurations (which may store other nested resources) as values.
 
 ## CompositeResources
 `CompositeResources` represents a node in the hierarchical structure. As inherited from `Resources`, it may still store instances of a given type of resources internally, but also stores some kind of nested resources referred to as its 'children'.
@@ -35,7 +35,7 @@ First of all, it is important to know that the architecture is loosely based on 
 
 `Resources` and `CompositeResources` communicate with their provider API through a facade. The methods should be scoped by services. For example, this means all the methods related to _EC2_ should be under the [`EC2Facade`](https://github.com/nccgroup/ScoutSuite/blob/refactoring/resource-configs/ScoutSuite/providers/aws/facade/ec2.py).
 
-Also, it is important to reduce the number of API calls to prevent being throttled. In order to do so, it is sometimes wise to cache some data. For example, some resources are categorized by VPC, but the API does not allow to specify a VPC, so it returns the data for a whole region. If we were to make an APIK call for each VPC, we would pull the same data multiple times. Instead, we cache the whole region the first time we make the call.
+Also, it is important to reduce the number of API calls done in order to prevent being throttled by the cloud provider involved. In order to do so, it is sometimes wise to cache some data. For example, some resources are categorized by VPC, but the API does not allow to specify a VPC, so it returns data for a whole region. If we were to make an API call for each VPC, we would pull the same data multiple times. Instead, we cache the whole region the first time we make the call.
 
 ## Putting all this together
 Every provider should have its own implementation of `Resources` and `CompositeResources`. The `Resources` implementation could technically be empty, and that's fine. We added this layer of separation to prevent having the topmost classes polluted with provider-specific alternatives.
@@ -70,7 +70,7 @@ Here's a few comments on the diagram above:
 
 ## AWSCompositeResources
 
-`AWSCompositeResources` implements `CompositeResources`. Classes extending `AWSCompositeResources` should define a `_children` attribute which consists of a list of tuples describing the children. The tuples are expected to respect the following format: (<child_class>, <child_name>). The child_name is used by indicates the name under which the child will be stored in the parent object.
+`AWSCompositeResources` implements `CompositeResources`. Classes extending `AWSCompositeResources` should define a `_children` attribute which consists of a list of tuples describing the children. The tuples are expected to respect the following format: (<child_class>, <child_name>). The child_name is used to indicate the name under which the child will be stored in the parent object.
 
 # Azure (TODO)
 
