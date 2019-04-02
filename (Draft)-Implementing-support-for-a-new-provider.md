@@ -6,6 +6,8 @@
 * [Provider](#provider)
 * [Services](#services)
 * [Metadata](#metadata)
+* [What's next?](#whats-next)
+* [Provider implementation checklist](#provider-implementation-checklist)
 
 # Introduction
 This guide describes the process of implementing support for a new provider. We worked really hard to streamline the process of implementing a provider. The thing is, Scout Suite is a big software. We decided it was better to keep some things explicit than abstracting too much. This means you're going to have to write a bit of code.
@@ -116,5 +118,17 @@ For our provider, it would look like this:
   }
 }
 ```
+# What's next?
+So now that we've implemented a provider, we can implement services and rules. We also expect you to update the wiki to document your provider.
 
 # Provider implementation checklist
+If you implement a new provider, you can use this checklist in your GitHub issue.
+
+```md
+- [ ] Insall the dependencies
+- [ ] Implement `authentication_strategy.py`
+- [ ] Implement `provider.py`
+- [ ] Implement `services.py`
+- [ ] Create `metadata.json`
+- [ ] Write documentation
+```
