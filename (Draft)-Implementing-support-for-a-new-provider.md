@@ -119,7 +119,7 @@ For our provider, it would look like this:
 }
 ```
 # What's next?
-So now that we've implemented a provider, we can implement services and rules. We also expect you to update the wiki to document your provider.
+So now that we've implemented a provider, we can [implement services](https://github.com/nccgroup/ScoutSuite/wiki/(Draft)-Implementing-support-for-a-new-service) and [rules](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-new-rule). We also expect you to update the wiki to document your provider.
 
 # Provider implementation checklist
 If you implement a new provider, you can use this checklist in your GitHub issue.
