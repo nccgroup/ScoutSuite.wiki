@@ -25,7 +25,7 @@ The `AWSResource` child class usually consists of two methods: an implementation
 3. Populate its internal dictionary with the parsed resources
 
 ```py
-class RegionalLambdas(AWSResources):
+class Functions(AWSResources):
     async def fetch_all(self, **kwargs):
         # (1) Fetching
         raw_functions  = self.facade.awslambda.get_functions(self.scope['region'])
