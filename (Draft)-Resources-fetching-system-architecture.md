@@ -50,10 +50,11 @@ Let's look at a fictional provider called *Super Cloud Services* (SCC). Here's a
 Our structure would look like that:
 
 <p align="center">
-    <img align="center" src="https://i.imgur.com/Kk1W8SJ.png" alt="Resources and CompositeResources UML" width="550px"/>
+    <img align="center" src="https://i.imgur.com/rRhljna.png" alt="Resources and CompositeResources UML" width="550px"/>
 </p>
 
-Here's a few comments on the diagram above:
+
+Here are a few comments on the diagram above:
 * We have specializations of both `Resources` and `CompositeResources`: `SCSResources` and `SCSCompositeResources`
 * `ServerCenter` implements `SCSCompositeResource`. It is an abstract class which takes care of fetching all the server centers, and then fetches children in each server center
 * `SuperCloudComputerService` inherits `ServerCenter` and registers `VPCS` in the children attribute.
