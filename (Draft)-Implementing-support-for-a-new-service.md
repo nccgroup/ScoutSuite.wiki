@@ -13,7 +13,7 @@ For this example, we will implement the AWS Lambda service.
 
 ## Setup 
 * Create a `awslambda` folder under `providers\aws\services\`
-* Create a `service.py` file under `providers\aws\services\awslambda\`
+* Create an `__init__.py` file under `providers\aws\services\awslambda\`
 
 ## Implementing the service
 
@@ -44,14 +44,14 @@ class RegionalLambdas(AWSResources):
 
 The `Regions` implementation is also pretty straightforward. 
 1. Define the `_children` attribute. The tuples should have the following format: (<child_resource_class>, <child_name>)
-2. Call the super constructor provide the service name
+2. Call the super constructor to provide the service name
 3. You may want to override the fetch_all method if you need to do some processing, just make sure you call the super `fetch_all`
 
 ```py
 class Lambdas(Regions):
     # (1) define the children
     _children = [
-        (RegionalLambdas, 'functions')
+        (Functions, 'functions')
     ]
     
     def __init__(self):
