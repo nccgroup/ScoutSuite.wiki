@@ -15,7 +15,7 @@
 * [GCP (TODO)](#gcp-todo)
 
 # Introduction
-One important component of Scout Suite is the resource configurations fetcher. The rule system is based entirely on analyzing those configurations. This article aims to be a comprehensive documentation of that component's architecture. The first section will discuss about the architecture shared between the providers. The three subsequent sections will address the provider-specific architecture, respectively for Amazon Web Services (AWS), Azure and Google Cloud Platform (GCP).
+One important component of Scout Suite is the resource configurations fetcher. The rule system is based entirely on analyzing those configurations. This article aims to be a comprehensive documentation of that component's architecture. The first section will discuss the architecture shared between the providers. The three subsequent sections will address the provider-specific architecture, respectively for Amazon Web Services (AWS), Azure and Google Cloud Platform (GCP).
 
 # The big picture
 
@@ -28,12 +28,14 @@ First of all, it is important to know that the architecture is loosely based on 
 ## Resources
 `Resources` is the base class of the hierarchical structure. Everything is basically `Resources`. This `Resources` class inherits from the `dict` class. Instances of a given type of resources are stored within the internal dictionary, with instance ids as keys and instance configurations (which may store other nested resources) as values.
 
+The resources **should not** communicate directly with the cloud service libraries. Instead, the resources should fetch the relevant data through a single call to the facade. The logic of aggregating the data from multiple calls to the API should be encapsulated in the facade, and the data parsing should be encapsulated in the resource class. 
+
 ## CompositeResources
 `CompositeResources` represents a node in the hierarchical structure. As inherited from `Resources`, it may still store instances of a given type of resources internally, but also stores some kind of nested resources referred to as its 'children'.
 
 ## Facade
 
-`Resources` and `CompositeResources` communicate with their provider API through a facade. The methods should be scoped by services. For example, this means all the methods related to _EC2_ should be under the [`EC2Facade`](https://github.com/nccgroup/ScoutSuite/blob/refactoring/resource-configs/ScoutSuite/providers/aws/facade/ec2.py).
+`Resources` and `CompositeResources` communicate with their provider API through a facade. The methods should be scoped by services. For example, this means all the methods related to _EC2_ should be under the [`EC2Facade`](https://github.com/nccgroup/ScoutSuite/blob/refactoring/resource-configs/ScoutSuite/providers/aws/facade/ec2.py). 
 
 Also, it is important to reduce the number of API calls done in order to prevent being throttled by the cloud provider involved. In order to do so, it is sometimes wise to cache some data. For example, some resources are categorized by VPC, but the API does not allow to specify a VPC, so it returns data for a whole region. If we were to make an API call for each VPC, we would pull the same data multiple times. Instead, we cache the whole region the first time we make the call.
 
