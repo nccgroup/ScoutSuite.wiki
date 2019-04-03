@@ -54,12 +54,16 @@ class Lambdas(Regions):
         (Functions, 'functions')
     ]
     
-    def __init__(self):
+    def __init__(self, facade: AWSFacade):
         # (2) call the `super` init and provide the service call
-        super(Lambdas, self).__init__('lambda')
+        super(Lambdas, self).__init__('lambda', facade)
 ```
 
 You might also need to implement methods in the facade to fetch your data.
+
+## Registering the service
+
+The last step is registering the service. To do so, simply add it to the list of services in the `ScoutSuite\providers\aws\services.py` file in the `__init__` method. Please keep the services sorted in alphabetical order.
 
 # Azure (TODO)
 
