@@ -11,7 +11,7 @@
 * [AWS](#aws)
   * [AWSResources](#AWSResources)
   * [AWSCompositeResources](#AWSCompositeResources)
-* [Azure (TODO)](#azure-todo)
+* [Azure](#azure)
 * [GCP (TODO)](#gcp-todo)
 
 # Introduction
