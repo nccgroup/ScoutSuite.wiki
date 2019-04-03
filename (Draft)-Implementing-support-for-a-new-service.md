@@ -5,7 +5,7 @@
 * [GCP](#gcp)
 
 # Introduction
-This guide describes the process of implementing support for a new service for Amazon Web Services (AWS), Azure and Google Cloud Platforms (GCP).
+This guide describes the process of implementing support for a new service for Amazon Web Services (AWS), Azure and Google Cloud Platform (GCP).
 
 # AWS
 
@@ -15,7 +15,7 @@ For this example, we will implement the AWS Lambda service.
 * Create a `awslambda` folder under `providers\aws\services\`
 * Create a `service.py` file under `providers\aws\services\awslambda\`
 
-## Implement the service
+## Implementing the service
 
 Implementing an AWS service is pretty straightforward.  A simple service (like AWS lambdas) usually consists of two classes: a child of `Regions`, and a child of `AWSResource`. Of course, it can get way more complex if the service contains multiple nested resources.
 
@@ -27,7 +27,7 @@ The `AWSResource` child class usually consists of two methods: an implementation
 ```py
 class RegionalLambdas(AWSResources):
     async def fetch_all(self, **kwargs):
-        # (1) Fething
+        # (1) Fetching
         raw_functions  = self.facade.awslambda.get_functions(self.scope['region'])
         
         for raw_function in raw_functions:
