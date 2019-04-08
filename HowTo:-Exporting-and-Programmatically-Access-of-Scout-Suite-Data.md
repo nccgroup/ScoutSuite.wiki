@@ -11,7 +11,7 @@ This JavaScript file is formatted as follow:
 * The first line contains the variable definition code, necessary 
 * Lines 2 through EOF contain a JSON-formatted object that contains all the data used by the HTML report, _i.e._ report metadata, aws configuration, and analysis results.
 
-```
+```js
 aws_info = 
 {VALID_JSON_PAYLOAD}
 ```
@@ -21,7 +21,8 @@ Therefore, the entire data set may be used by discarding the file's first line. 
 # 2. Use in Python
 
 The following code snippet illustrates how one may load the Scout Suite data in a Python script, assuming this script is in the same folder as the 'Scout Suite-report' folder that contains the Scout Suite output.
-```
+
+```python
 from AWSScout Suite import AWSCONFIG
 from AWSScout Suite.output.html import Scout SuiteReport
 
@@ -32,11 +33,13 @@ aws_config = report.jsrw.load_from_file(AWSCONFIG)
 # 3. Use with jq
 
 Pretty-print the entire Scout Suite data:
-```
-tail Scout Suite-report/inc-awsconfig/aws_config-l01cd3v.js -n +2 | jq '.'
+
+```sh
+$ tail Scout Suite-report/inc-awsconfig/aws_config-l01cd3v.js -n +2 | jq '.'
 ```
 
 Pretty-print a list of all security groups:
-```
-tail Scout Suite-report/inc-awsconfig/aws_config-l01cd3v.js -n +2 | jq '.services.ec2.regions[].vpcs[].security_groups[]'
+
+```sh
+$ tail Scout Suite-report/inc-awsconfig/aws_config-l01cd3v.js -n +2 | jq '.services.ec2.regions[].vpcs[].security_groups[]'
 ```
