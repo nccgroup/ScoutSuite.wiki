@@ -7,7 +7,8 @@
   * [With exceptions](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-and-use-a-list-of-exceptions)
   * [Export Scout Suite data](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Exporting-and-Programmatically-Access-of-Scout-Suite-Data)
 * How to Contribute
+  * [Add support for a new provider](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-provider)
   * [Create a new rule](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-new-rule)
-  * [Fetch a new service](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-fetch-configuration-for-a-new-service-or-resource)
+  * [Fetch a new service](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-service)
   * [Display a new resource](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-custom-partial-for-new-resources)
 * [FAQ](https://github.com/nccgroup/ScoutSuite/wiki/FAQ)
