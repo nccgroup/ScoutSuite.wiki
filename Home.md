@@ -11,12 +11,14 @@ Scout Suite was designed by security consultants/auditors. It is meant to provid
 Assuming access to the desired APIs has already been configured on a machine (_e.g._ you can use the AWS CLI for AWS), then installing and using Scout Suite should be trivial:
 
 1. Install Scout Suite
-```
+
+```sh
 $ pip install scoutsuite
 ```
 
 2. Run the tool
-```
+
+```sh
 $ Scout (<provider> e.g. aws) (--profile <profile-name>)
 ```
 
