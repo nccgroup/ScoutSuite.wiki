@@ -7,7 +7,7 @@ Any partial declared under ```ScoutSuite/output/data/html/partials``` will be in
 This commit diff illustrates the creation of a new file that contains a partial for Lambda functions: https://github.com/nccgroup/Scout2/commit/2c8c385433a2bf7352e185030e0e02c585bff947#diff-c8b75a167a3bc6511835229cbba0ab05
 
 
-```
+```html
     <!-- Lambda function partial -->
     <script id="services.awslambda.regions.id.functions.partial" type="text/x-handlebars-template">
         <div class="list-group-item active">
@@ -28,7 +28,7 @@ to get familiar with the object's attributes, but does not provide the best visu
 
 The following snippet is the partial used to display SQS queues. It contains several sections (*i.e.* `list-group-item`) and uses an accordion element to enable collapsing/expanding the queue policy, which is displayed as JSON payload.
 
-```
+```html
     <!-- SQS queue partial -->
     <script id="services.sqs.regions.id.queues.partial" type="text/x-handlebars-template">
         <div class="list-group-item active">
