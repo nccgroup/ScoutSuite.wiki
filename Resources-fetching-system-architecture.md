@@ -1,5 +1,3 @@
-** *****DISCLAIMER: This article is a draft and does not reflect the current architecture of Scout Suite.***** **
-
 # Table of contents
 
 * [Introduction](#introduction)
