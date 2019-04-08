@@ -1,4 +1,4 @@
-** Deprecated: This guide is outdated. Please refer to [this guide](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-service) instead. **
+** **Deprecated: This guide is outdated. Please refer to [this guide](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-service) instead.** **
 
 # Introduction
 
