@@ -6,6 +6,7 @@
 * [Provider](#provider)
 * [Services](#services)
 * [Metadata](#metadata)
+* [Facade](#facade)
 * [What's next?](#whats-next)
 * [Provider implementation checklist](#provider-implementation-checklist)
 
@@ -118,6 +119,11 @@ For our provider, it would look like this:
   }
 }
 ```
+
+# Facade
+
+The facade is where we encapsulate all the calls to the providers' client libraries. You will probably not need it at this point, but it might be a good idea to create the scaffolding. The facade is mostly used for resources fetching. We decided to add this layer to clearly separate the concerns: the resources files take care of the parsing and the facade takes care of the fetching. Learn more about it the [resources fetching system architecture guide](https://github.com/nccgroup/ScoutSuite/wiki/Resources-fetching-system-architecture#facade).
+
 # What's next?
 So now that we've implemented a provider, we can [implement services](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-service) and [rules](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-new-rule). We also expect you to update the wiki to document your provider.
 
