@@ -1,3 +1,5 @@
+** Deprecated: This guide is outdated. Please refer to [this guide](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-service) instead.**
+
 # Introduction
 
 This wiki page documents how the scope of Scout Suite may be increased, to add support for either a new service or new resource type. Note that, if you plan on submitting a pull request to increase the scope of Scout Suite, the pull request should be justified by one of the following:
