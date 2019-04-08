@@ -1,4 +1,3 @@
-# Introduction
 
 Scout Suite rules use a recursive engine and a battery of test cases, which means no Python or coding skills are necessary to create or modify a rule; however, understanding of Scout Suite's data structure may be necessary if you're starting from scratch.
 
@@ -12,7 +11,7 @@ All Scout Suite rules are defined under `AWSScout Suite/rules/data/findings/`. T
 * conditions: A list of conditions that, if met, will result in the resource to be flagged.
 * id_suffix: If a custom HTML view has been created, this is used to enable color highlighting.
 
-```
+```json
 {
     "description": "User without MFA",
     "path": "iam.users.id",
@@ -40,13 +39,13 @@ As mentioned above, the `conditions` attribute is a list of conditions that must
 
 If a rule can be summarized by a single condition, it may be defined as follow:
 
-```
+```json
  "conditions" = [ "path_to_value_1", "equal", "trigger_value_1" ]
 ```
 
 If multiple conditions are necessary, then the format would look as follow:
 
-```
+```json
 "conditions" = [
     "and",
     [ "path_to_value_1", "equal", "trigger_value_1" ],
@@ -56,7 +55,7 @@ If multiple conditions are necessary, then the format would look as follow:
 
 Note that conditions may be nested, so a more complex rule may look like the following:
 
-```
+```json
 "conditions" = [
     "and",
     [ "path_to_value_1", "equal", "trigger_value_1" ],
@@ -73,7 +72,7 @@ Note that conditions may be nested, so a more complex rule may look like the fol
 
 To avoid code duplication, conditions that are used in multiple rules may be declared in standalone files and included in a rule. In this case, the definition of the rule's conditions would look as follow.
 
-```
+```json
 "conditions" = [
     "and",
     [ "path_to_value_1", "equal", "trigger_value_1" ],
@@ -82,7 +81,7 @@ To avoid code duplication, conditions that are used in multiple rules may be dec
 
 Where the files stored under `AWSScout Suite/rules/data/conditions/condition-filename.json` contains the following payload:
 
-```
+```json
 {
     "conditions": [ "path_to_value", "testCase", "test_value" ]
 }
@@ -90,9 +89,9 @@ Where the files stored under `AWSScout Suite/rules/data/conditions/condition-fil
 
 # Defining dynamic test values
 
-Sometimes, it can be necessary to perform tests against dynamic values. The \_GET\_VALUE\_AT\_ macro can help to parameterize the rule at runtime. For example, the rule defined in `AWSScout Suite/rules/data/findings/ec2-security-group-opens-all-ports-to-self.json`, which flags security groups that create a virtually flat network between all instances associated with the group, is defined as follow:
+Sometimes, it can be necessary to perform tests against dynamic values. The `_GET_VALUE_AT_` macro can help to parameterize the rule at runtime. For example, the rule defined in `AWSScout Suite/rules/data/findings/ec2-security-group-opens-all-ports-to-self.json`, which flags security groups that create a virtually flat network between all instances associated with the group, is defined as follow:
 
-```
+```json
 {
     "description": "Unrestricted network traffic within security group",
     "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.security_groups.id",
@@ -105,26 +104,26 @@ Sometimes, it can be necessary to perform tests against dynamic values. The \_GE
 }
 ```
 
-Notice the use of the shared condition "security-group-opens-all-ports" in this rule. The second condition checks whether one of the security group grants authorizes an EC2 security group whose ID matches the source group ID. This is enabled by the use of \_GET\_VALUE\_AT\_
+Notice the use of the shared condition "security-group-opens-all-ports" in this rule. The second condition checks whether one of the security group grants authorizes an EC2 security group whose ID matches the source group ID. This is enabled by the use of `_GET_VALUE_AT_`
 
 # Defining dynamic source values
 
-Some rules may require knowledge of the ID associated with different type of resources and combine them in order to fetch the right test value. Similar to test values, the \_GET\_VALUE\_AT\_ command may be used to provide a parameterized path to the source value at runtime. For example, matching EC2 instances with network ACL configuration can be challenging for the following reasons:
+Some rules may require knowledge of the ID associated with different type of resources and combine them in order to fetch the right test value. Similar to test values, the `_GET_VALUE_AT_` command may be used to provide a parameterized path to the source value at runtime. For example, matching EC2 instances with network ACL configuration can be challenging for the following reasons:
 
 * Network ACLs are defined at a VPC level
 * Network ACLs are associated at a subnet level
 * EC2 instances inherit their subnet's ACLs
 
-In order to create a rule or finding that flags EC2 instances whose subnet's NACLs are wide open, several calls to \_GET\_VALUE\_AT\_ are necessary, as illustrated in the following snippet:
+In order to create a rule or finding that flags EC2 instances whose subnet's NACLs are wide open, several calls to `_GET_VALUE_AT_` are necessary, as illustrated in the following snippet:
 
-```
+```json
 {
     "conditions":
         [ "vpc.regions.id.vpcs.id.network_acls._GET_VALUE_AT_(vpc.regions.id.vpcs.id.subnets._GET_VALUE_AT_(ec2.regions.id.vpcs.id.instances.id.network_interfaces.id.SubnetId).network_acl).allow_all_ingress_traffic", "notEqual", "0" ]
 }
 ```
 
-This snippets illustrates that calls to \_GET\_VALUE\_AT\_ may be nested. In such event, the processing engine resolves the deepest \_GET\_VALUE\_AT\_, then iterates back to the top until all values are resolved. In this example, values
+This snippets illustrates that calls to `_GET_VALUE_AT_` may be nested. In such event, the processing engine resolves the deepest `_GET_VALUE_AT_`, then iterates back to the top until all values are resolved. In this example, values
 would be resolved in this order:
 
 1. The subnet ID associated with the network interface
@@ -140,8 +139,8 @@ various dashboards. Unless a different ruleset is specified, the default ruleset
 will be processed. A custom finding ruleset may be specified using the
 `--ruleset` argument, as illustrated below:
 
-```
-./Scout Suite.py --profile l01cd3v --ruleset AWSScout Suite/rules/data/rulesets/cis-02-29-2016.json
+```sh
+$ Suite --profile <profile> --ruleset AWSScout Suite/rules/data/rulesets/cis-02-29-2016.json
 ```
 
 2. The filters ruleset, which is used to compute filter data on the various
