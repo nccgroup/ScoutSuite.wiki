@@ -21,7 +21,7 @@ To serve on a specific socket, you can use the following options:
 Please note that this can only be used for testing the server for now, as the static report doesn't allow this for now.
 
 ## What's left
-- [] Make the --serve argument a subparser. This will require some changes as, right now, we need the provider object to find the filenames, which requires to log in.
-- [] Serve the html report too on the server. This is cleaner, would allow chrome to work flawlessly and would simplify a lot the host/port configuration.
-- [] Fix SQLiteDict so it supports nested dictionnaries, which would allow reports to go up to 140TB in size.
-- [] Test this with heavy load to make sure it works in the intended scenario.
+- Make the --serve argument a subparser. This will require some changes as, right now, we need the provider object to find the filenames, which requires to log in.
+- Serve the html report too on the server. This is cleaner, would allow chrome to work flawlessly and would simplify a lot the host/port configuration.
+- Fix SQLiteDict so it supports nested dictionnaries, which would allow reports to go up to 140TB in size.
+- Test this with heavy load to make sure it works in the intended scenario.
