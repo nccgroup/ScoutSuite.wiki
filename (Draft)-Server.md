@@ -6,7 +6,8 @@ The traditional way use of Scout is to run the tool which will generate an local
 ### Size
 The current hard size limit for this is about 2Gb, as the underlying library to access the SQLite database doesn't support saving nested dictionaries yet and SQLite can only support up to 2GB of data in a single data blob. Note that these limits are still theoratical and haven't been tested.
 ### Browser support
-For now, everything was tested when using Mozilla Firefox, but is known to not be working for Google Chrome as the browser denies CORS requests coming from `file://` handler. This can eventually be fixed by serving the entire report over HTTP with the server.
+For now, everything was tested when using Mozilla Firefox, but is known to not be working for Google Chrome as the browser denies CORS requests coming from `file://` handler. This can eventually be fixed by serving the entire report over HTTP with the server.   
+In the meantime, it is possible to bypass this restriction by running Google Chrome with the `--allow-file-access-from-files` flag.
 ## Usage
 To generate the report for azure, use a command simillar to this:
 `./Scout.py azure -c --result-format sqlite`
