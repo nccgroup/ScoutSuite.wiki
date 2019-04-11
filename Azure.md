@@ -25,7 +25,7 @@
 
 Scout will require the `Reader` role over all the resources to assess. The easiest way is to authenticate with a principal that has this role over the target Subscription, as it will be inherited on all the resources.
 
-#### Azure
+### Usage
 
 Using a computer already configured to use azure-cli, you may use Scout using the following command:
 
