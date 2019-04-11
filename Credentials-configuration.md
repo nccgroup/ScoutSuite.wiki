@@ -68,11 +68,3 @@ If credentials have been configured as environment variables, Scout Suite will u
 $ export AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE
 $ export AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 ```
-
-# Option: from an EC2 instance with an IAM role
-
-When run from an EC2 instance with an IAM role, Scout Suite will use the role's credentials (read at the metadata URI) unless other credentials have been provided.
-
-```
-$ Scout Suite
-```
