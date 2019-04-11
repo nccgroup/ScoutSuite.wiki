@@ -1,4 +1,4 @@
-# Azure
+# Azure <img src="https://user-images.githubusercontent.com/17322874/55969424-c477d100-5c4b-11e9-9e51-90ff16c2e6cb.png" width="5%"></img>
 
 ### There are five ways to run scout against an Azure organization.
 
