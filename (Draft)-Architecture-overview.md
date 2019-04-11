@@ -3,8 +3,6 @@
 * [Core](#core)
 * [Output](#output)
 * [Providers](#providers)
-  * [Base](#base)
-  * [Implementations](#implementations)
 
 # Introduction
 
