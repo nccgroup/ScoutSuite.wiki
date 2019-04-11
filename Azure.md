@@ -25,6 +25,40 @@
 
 Scout will require the `Reader` role over all the resources to assess. The easiest way is to authenticate with a principal that has this role over the target Subscription, as it will be inherited on all the resources.
 
+#### Azure
+
+Using a computer already configured to use azure-cli, you may use Scout using the following command:
+
+    $ python scout.py azure --cli
+
+When using Scout in an Azure virtual machine with the Reader role, you may use
+Scout using the following command:
+
+    $ python scout.py azure --msi
+
+When using Scout with a Service Principal, you may run Scout using the following command:
+
+    $ python scout.py azure --service-principal
+
+You can also pass the credentials you want directly with command line arguments. The remaining ones will be asked
+interactively:
+
+    $ python scout.py azure --service-principal --tenant <TENANT_ID> --subscription <SUBSCRIPTION_ID> --client-id <CLIENT_ID>
+    --client-secret <CLIENT_SECRET>
+
+When using scout with an authentication file, you may run Scout using the following command:
+
+    $ python scout.py azure --file-auth </PATH/TO/KEY_FILE.JSON>
+
+When using scout against your user account, you may run Scout using the following command:
+
+    $ python scout.py azure --user-account
+
+You can also pass the credentials you want directly with command line arguments. The remaining ones will be asked
+interactively:
+
+    $ python scout.py azure --username <USERNAME> --password <PASSWORD>
+
 ### MFA
 To run Azure with an MFA-enabled account, you must use the Azure CLI. To do this, first install the cli: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest  
 Then, you can use `az login` to log the cli into your account. This will open a web browser and let you log in. Please note that there are no mechanism yet to login with MFA without a web browser.  
