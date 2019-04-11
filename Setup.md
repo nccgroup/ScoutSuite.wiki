@@ -13,7 +13,7 @@ $ pip install scoutsuite
 
 ```
 $ git clone https://github.com/nccgroup/ScoutSuite
-$ cd Scout Suite
+$ cd ScoutSuite
 $ pip install -r requirements.txt
 $ python setup.py install
 ```
