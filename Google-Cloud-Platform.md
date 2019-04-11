@@ -1,4 +1,4 @@
-# Google Cloud Platform
+# Google Cloud Platform <img src="https://user-images.githubusercontent.com/17322874/55969978-bb3b3400-5c4c-11e9-9957-cd9811c20718.png" width="10%"></img>
 
 ### There are two ways to run Scout against a GCP Organization or Project.
 
