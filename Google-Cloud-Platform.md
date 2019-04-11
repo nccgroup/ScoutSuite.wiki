@@ -17,3 +17,19 @@ The following roles can be attached to the member used to run Scout in order to 
 - `Viewer`
 - `Security Reviewer`
 - `Stackdriver Account Viewer`
+
+Using a computer already configured to use gcloud command-line tool, you may use Scout using the following command:
+
+    $ python scout.py gcp --user-account
+
+To run Scout using Service Account keys, using the following command:
+
+    $ python scout.py gcp --service-account </PATH/TO/KEY_FILE.JSON>
+    
+By default, only the inferred default Project will be scanned.
+
+To scan a GCP ...
+- Organization, use the `organization-id <ORGANIZATION ID>` argument
+- Folder, use the `folder-id <FOLDER ID>` argument.
+- Project, use the `project-id <PROJECT ID>` argument
+- All projects that a user/service account has access to, use the `--all-projects` flags.
