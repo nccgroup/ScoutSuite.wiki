@@ -3,7 +3,7 @@
   1. **In the case of AWS, if you're able to use the AWS CLI, Scout Suite should "just run".**
   2. **If you use profile names, just use the `--profile` argument when running Scout Suite.**
 
-# Introduction
+### Introduction
 
 Scout Suite was designed to work seamlessly on machines used to make AWS API calls, which includes
 
@@ -12,7 +12,7 @@ Scout Suite was designed to work seamlessly on machines used to make AWS API cal
 
 In the following section, we will discuss in further details various configurations for AWS
 
-# Option: AWS credentials file
+### Option: AWS credentials file
 
 If you've used the AWS CLI or any tool based on one of the AWS SDKs, chances are you have configured your environment such that credentials are ready to be used. This could be the result from running the `aws configure` command, for example. In practice, your AWS credentials are stored in a file under `~/.aws/credentials`.
 
@@ -38,12 +38,12 @@ aws_secret_access_key = foobar2
 
 In this configuration, users may now run the AWS CLI and choose the pair of credentials with the `--profile <profilename>` argument, where profile name would be `profile1` or `profile2`. Similar to the AWS CLI, Scout Suite supports profiles and could be run using the credentials associated with any of these profiles.
 
-# Option: AWS credentials file with MFA
+### Option: AWS credentials file with MFA
 
 If MFA-protected API access has been enabled in your account, use of the access key ID and secret key may be limited to several actions until STS credentials have been obtained. Please consult [this page](https://aws.amazon.com/premiumsupport/knowledge-center/authenticate-mfa-cli/) in order to 
 configure MFA authentication through the management of session tokens.
 
-# Option: AWS credentials file with roles
+### Option: AWS credentials file with roles
 
 A relatively common way to access the AWS APIs now is to assume a particular role, receive a new set of STS credentials, and use these for subsequent API calls. Scout Suite supports this functionality as well. The easiest way to use IAM roles with Scout Suite (and the AWS CLI) is to configure a new profile in the `~/.aws/config` file, as illustrated below.
 
@@ -60,7 +60,7 @@ In this example, two IAM roles have been configured and associated with a profil
 
 In the event of profile1-demorole and profile1 requires MFA, Scout Suite will prompt the user for their MFA code. In case the source profile does not specify an MFA device, the call to `sts:assumerole` will happen automatically. Note that role credentials are only valid for one hour. As a result, Scout Suite will re-assume the role if the cached credentials have expired.
 
-# Option: environment variables
+### Option: environment variables
 
 If credentials have been configured as environment variables, Scout Suite will use these when making API calls.
 
