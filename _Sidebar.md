@@ -4,7 +4,7 @@
   * Credentials configuration
       * [AWS](https://github.com/nccgroup/ScoutSuite/wiki/Credentials-configuration)
       * [Azure](https://github.com/nccgroup/ScoutSuite/wiki/Azure)
-      * GCP
+      * [GCP](https://github.com/nccgroup/ScoutSuite/wiki/Google-Cloud-Platform)
 * How to Use
   * [With a new ruleset](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-custom-ruleset)
   * [With exceptions](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-and-use-a-list-of-exceptions)
