@@ -38,6 +38,12 @@ aws_secret_access_key = foobar2
 
 In this configuration, users may now run the AWS CLI and choose the pair of credentials with the `--profile <profilename>` argument, where profile name would be `profile1` or `profile2`. Similar to the AWS CLI, Scout Suite supports profiles and could be run using the credentials associated with any of these profiles.
 
+The following AWS Managed Policies can be attached to the principal used to run Scout in order to grant the necessary
+permissions:
+
+-   `ReadOnlyAccess`
+-   `SecurityAudit`
+
 ### Option: AWS credentials file with MFA
 
 If MFA-protected API access has been enabled in your account, use of the access key ID and secret key may be limited to several actions until STS credentials have been obtained. Please consult [this page](https://aws.amazon.com/premiumsupport/knowledge-center/authenticate-mfa-cli/) in order to 
