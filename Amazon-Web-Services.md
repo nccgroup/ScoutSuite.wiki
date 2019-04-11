@@ -1,3 +1,5 @@
+# Amazon Web Services <img src="https://user-images.githubusercontent.com/17322874/55969863-816a2d80-5c4c-11e9-9401-08054e998cf8.png" width="10%"></img>
+
 ### Introduction
 
 Scout Suite was designed to work seamlessly on machines used to make AWS API calls, which includes
