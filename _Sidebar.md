@@ -2,7 +2,7 @@
 * Getting Started
   * [Setup](https://github.com/nccgroup/ScoutSuite/wiki/Setup)
   * Credentials configuration
-      * [AWS](https://github.com/nccgroup/ScoutSuite/wiki/Amazon-Web-Server)
+      * [AWS](https://github.com/nccgroup/ScoutSuite/wiki/Amazon-Web-Services)
       * [Azure](https://github.com/nccgroup/ScoutSuite/wiki/Azure)
       * [GCP](https://github.com/nccgroup/ScoutSuite/wiki/Google-Cloud-Platform)
 * How to Use
