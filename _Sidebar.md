@@ -1,7 +1,10 @@
 * [Home](https://github.com/nccgroup/ScoutSuite/wiki)
 * Getting Started
   * [Setup](https://github.com/nccgroup/ScoutSuite/wiki/Setup)
-  * [Credentials configuration](https://github.com/nccgroup/ScoutSuite/wiki/Credentials-configuration)
+  * Credentials configuration
+      * [AWS](https://github.com/nccgroup/ScoutSuite/wiki/Credentials-configuration)
+      * [Azure](https://github.com/nccgroup/ScoutSuite/wiki/Azure)
+      * GCP
 * How to Use
   * [With a new ruleset](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-custom-ruleset)
   * [With exceptions](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-and-use-a-list-of-exceptions)
@@ -9,6 +12,7 @@
 * Understanding the architecture
   * [Overview](https://github.com/nccgroup/ScoutSuite/wiki/Architecture-overview)
   * [Resources fecthing system](https://github.com/nccgroup/ScoutSuite/wiki/Resources-fetching-system-architecture)
+* [Server](https://github.com/nccgroup/ScoutSuite/wiki/Server)
 * How to Contribute
   * [Add support for a new provider](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-provider)
   * [Create a new rule](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-new-rule)
