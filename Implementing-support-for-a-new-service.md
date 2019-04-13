@@ -106,21 +106,16 @@ class Buckets(Resources):
         return bucket_dict['id'], bucket_dict
 ```
 
-The `Regions` implementation is also pretty straightforward. 
+The `Projects` implementation is also pretty straightforward. 
 1. Define the `_children` attribute. The tuples should have the following format: (<child_resource_class>, <child_name>)
-2. Call the super constructor to provide the service name
-3. You may want to override the fetch_all method if you need to do some processing, just make sure you call the super `fetch_all`
+2. You may want to override the fetch_all method if you need to do some processing, just make sure you call the super `fetch_all`
 
 ```py
-class Lambdas(Regions):
+class CloudStorage(Projects):
     # (1) define the children
     _children = [
-        (Functions, 'functions')
+        (Buckets, 'buckets')
     ]
-    
-    def __init__(self, facade: AWSFacade):
-        # (2) call the `super` init and provide the service call
-        super(Lambdas, self).__init__('lambda', facade)
 ```
 
 You might also need to implement methods in the facade to fetch your data.
