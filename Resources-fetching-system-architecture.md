@@ -7,8 +7,8 @@
   * [Facade](#facade)
   * [Putting all this together](#Putting-all-this-together)
 * [AWS](#aws)
-  * [AWSResources](#AWSResources)
-  * [AWSCompositeResources](#AWSCompositeResources)
+  * [Regions](#regions)
+  * [VPCs](#vpcs)
 * [Azure](#azure)
 * [GCP (TODO)](#gcp-todo)
 
