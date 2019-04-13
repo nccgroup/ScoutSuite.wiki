@@ -81,6 +81,16 @@ You will need to pass the facade and the service name in the super constructor. 
 
 # Azure
 
-# GCP (TODO)
+# GCP
 
-To be written by [@remi05](https://github.com/remi05).
+## Projects
+
+In Google Cloud Platform, resources must be part of a project. Our architecture reflects this by having the base class of GCP services inherit from the `Projects` class. This class itself inherits from `CompositeResources` and therefore behaves in the same way, with the addition of fetching the GCP projects and grouping it's children resources per project.
+
+## Regions
+
+In Google Cloud Platform, additionally to having to be part of a project, certain resources must also have a given region. An example of such resources, are Subnets (or Subnetworks). This is reflected in our architecture with the `Regions` and `GCERegions` classes. The `Regions` class is similar to the `Projects` class, it inherits `CompositeResources` and takes care of fetching the regions before grouping its children resource by region. The `GCERegions` class is an implementation of the `Regions` class that acts as the parent of the Google Compute Engine resources that have a region (ie. Subnetworks).
+
+## Zones
+
+In Google Cloud Platform, additionally to having to be part of a project, certain resources must also have a given zone. An example of such resources, are Google Compute Engine Instances and Google Kubernetes Engine Clusters. This is reflected in our architecture with the `Zones`, `GCEZones` and `GKEZones` classes. The `Zones` class is similar to the `Projects` class, it inherits `CompositeResources` and takes care of fetching the zones before grouping its children resource by zone. The `GCEZones` and `GKEZones` classes are implementations of the `Zones` class that act as the parents of the GCE and GKE resources that have a zone.
