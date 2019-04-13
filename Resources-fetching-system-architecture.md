@@ -31,6 +31,8 @@ The resources **should not** communicate directly with the cloud service librari
 ## CompositeResources
 `CompositeResources` represents a node in the hierarchical structure. As inherited from `Resources`, it may still store instances of a given type of resources internally, but also stores some kind of nested resources referred to as its 'children'.
 
+Classes extending `CompositeResources` should define a `_children` attribute which consists of a list of tuples describing the children. The tuples are expected to respect the following format: (<child_class>, <child_name>). The child_name is used to indicate the name under which the child will be stored in the parent object. Although, you may use `None` to indicate that you want to store the content of a child directly into the parent (like there was no nesting at all). This is useful for some edge cases.
+
 ## Facade
 
 `Resources` and `CompositeResources` communicate with their provider API through a facade. The methods should be scoped by services. For example, this means all the methods related to _EC2_ should be under the [`EC2Facade`](https://github.com/nccgroup/ScoutSuite/blob/refactoring/resource-configs/ScoutSuite/providers/aws/facade/ec2.py). 
@@ -65,21 +67,7 @@ Here are a few comments on the diagram above:
 
 # AWS
 
-## AWSResources
-
-`AWSResources` is a pretty straightforward implementation of `Resources`. The only thing we added is the `scope` attribute. This attribute tells the object where the resources are located (for example, a scope could be defined by a region and a VPC id).
-
-## AWSCompositeResources
-
-`AWSCompositeResources` implements `CompositeResources`. Classes extending `AWSCompositeResources` should define a `_children` attribute which consists of a list of tuples describing the children. The tuples are expected to respect the following format: (<child_class>, <child_name>). The child_name is used to indicate the name under which the child will be stored in the parent object.
-
 # Azure
-
-There was no need to define an `AzureResources` class, so the base class `Resources` is simply used for the case of Azure. Although, there was a necessity to define an `AzureCompositeResources` class.
-
-## AzureCompositeResources
-
-`AzureCompositeResources` implements `CompositeResources`. Classes extending `AzureCompositeResources` should define a `_children` attribute (as any class that extends `CompositeResources`) which consists of a list of tuples describing the nested resources (ex: a `SQLServers` class extending `AzureCompositeResources` could define a `_children = [(SQLDatabases, 'databases')]` attribute to indicate that SQL database configurations are nested in the SQL server configurations). The tuples are expected to respect the same format as above: (<child_class>, <child_name>). `child_name` is used to indicate the name under which the child will be stored in the parent object. Although, you may use `None` to indicate that you want to store the content of a child directly into the parent (like there was no nesting at all). This is useful for some edge cases.
 
 # GCP (TODO)
 
