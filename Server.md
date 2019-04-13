@@ -8,6 +8,7 @@ The traditional way use of Scout is to run the tool which will generate an local
 ### Size
 The current hard size limit for this is about 2Gb, as the underlying library to access the SQLite database doesn't support saving nested dictionaries yet and SQLite can only support up to 2GB of data in a single data blob. Note that these limits are still theoratical and haven't been tested.
 ## Usage
+### Azure
 To generate the report for azure, use a command simillar to this:
 `./scout.py azure -c --result-format sqlite`
 To server the report, use the following command:
@@ -18,6 +19,10 @@ To serve a specific report:
 To serve on a specific socket, you can use the following options:
 `./scout.py azure -c --serve --host 0.0.0.0 --port 80`
 Please note that this can only be used for testing the server for now, as the static report doesn't allow this for now.
+### AWS
+The same principles as with Azure apply for AWS, although you'll want to replace `azure -c` with `aws` or `aws AUTHENTICATION_METHOD`. For example : `aws --serve` would launch the server to read an AWS report saved with SQLite.
+### GCP
+The same principles as with Azure apply for GCP, although you'll want to replace `azure -c` with `gcp AUTHENTICATION_METHOD`. For example : `gcp --user-account --serve` would launch the server to read a GCP report saved with SQLite.
 
 ## What's left
 - Make the --serve argument a subparser. This will require some changes as, right now, we need the provider object to find the filenames, which requires to log in.
