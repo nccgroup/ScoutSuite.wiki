@@ -83,6 +83,8 @@ You will need to pass the facade and the service name in the super constructor. 
 
 # GCP
 
+GCP has three implementations of `CompositeResources` you may use to simplify the implementation of new services: `Projects`, `Regions` and `Zones`.
+
 ## Projects
 
 In Google Cloud Platform, resources must be part of a project. Our architecture reflects this by having the base class of GCP services inherit from the `Projects` class. This class itself inherits from `CompositeResources` and therefore behaves in the same way, with the addition of fetching the GCP projects and grouping it's children resources per project.
