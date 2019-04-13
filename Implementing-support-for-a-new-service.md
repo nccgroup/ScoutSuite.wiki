@@ -79,9 +79,9 @@ For this example, we will implement the GCP Cloud Storage service.
 
 ## Implementing the service
 
-The `Resources` child class usually consists of two methods: an implementation of the `fetch_all` method, which does three things:
+The `Resources` child class usually consists of two methods: an implementation of the `fetch_all()` method and a parsing method (`_parse_resource_name()`). The `fetch_all()`method does three things:
 1. Fetch the resources through the facade
-2. Parse the raw resources
+2. Call the parsing method
 3. Populate its internal dictionary with the parsed resources
 
 ```py
