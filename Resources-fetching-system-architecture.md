@@ -67,6 +67,18 @@ Here are a few comments on the diagram above:
 
 # AWS
 
+AWS has two implementations of `CompositeResources` you may use to simplify the implementation of new services: `Regions` and `Vpcs`. 
+
+## Regions
+
+The `Regions` class hides one layer of the tree by fetching the services defined in `_children` in each region. See the implementation of [`AWSLambas`](https://github.com/nccgroup/ScoutSuite/blob/master/ScoutSuite/providers/aws/resources/awslambda/service.py). When calling `fetch_all` on the children, `Regions` will pass a region in the scope.
+
+You will need to pass the facade and the service name in the super constructor. The service name is used by `Regions` to build a list of all the regions. 
+
+## Vpcs
+
+`Vpcs` works a bit like regions, but on another level. It will fetch children in the VPCs located in a given region. When calling `fetch_all` on the children, it will pass a region and a VPC id in the scope.
+
 # Azure
 
 # GCP (TODO)
