@@ -28,7 +28,7 @@ The `AWSResource` child class usually consists of two methods: an implementation
 class Functions(AWSResources):
     async def fetch_all(self, **kwargs):
         # (1) Fetching
-        raw_functions  = self.facade.awslambda.get_functions(self.scope['region'])
+        raw_functions = await self.facade.awslambda.get_functions(self.region)
         
         for raw_function in raw_functions:
             # (2) Parsing
@@ -71,37 +71,39 @@ To be written by [@misg](https://github.com/misg).
 
 # GCP
 
-For this example, we will implement the AWS Lambda service. 
+For this example, we will implement the GCP Cloud Storage service. 
 
 ## Setup 
-* Create a `awslambda` folder under `providers\aws\services\`
-* Create an `__init__.py` file under `providers\aws\services\awslambda\`
+* Create a `cloudstorage` folder under `providers\gcp\services\`
+* Create an `__init__.py` file under `providers\gcp\services\cloudstorage\`
 
 ## Implementing the service
 
-Implementing an AWS service is pretty straightforward.  A simple service (like AWS lambdas) usually consists of two classes: a child of `Regions`, and a child of `AWSResource`. Of course, it can get way more complex if the service contains multiple nested resources.
-
-The `AWSResource` child class usually consists of two methods: an implementation of the `fetch_all` method, which does three things:
+The `Resources` child class usually consists of two methods: an implementation of the `fetch_all` method, which does three things:
 1. Fetch the resources through the facade
 2. Parse the raw resources
 3. Populate its internal dictionary with the parsed resources
 
 ```py
-class Functions(AWSResources):
-    async def fetch_all(self, **kwargs):
+class Buckets(Resources):
+    async def fetch_all(self):
         # (1) Fetching
-        raw_functions  = self.facade.awslambda.get_functions(self.scope['region'])
+        raw_buckets = await self.facade.cloudstorage.get_buckets(self.project_id)
         
-        for raw_function in raw_functions:
+        for raw_bucket in raw_buckets:
             # (2) Parsing
-            name, resource = self._parse_function(raw_function)
+            bucket_id, bucket = self._parse_bucket(raw_bucket)
             
             # (3) Populating
-            self[name] = resource
+            self[bucket_id] = bucket
 
-    def _parse_function(self, raw_function):
-        raw_function['name'] = raw_function.pop('FunctionName')
-        return (raw_function['name'], raw_function)
+    def _parse_bucket(self, raw_bucket):
+        bucket_dict = {}
+        bucket_dict['id'] = get_non_provider_id(raw_bucket.id)
+        bucket_dict['name'] = raw_bucket.name
+        bucket_dict['creation_date'] = raw_bucket.time_created
+        ...
+        return bucket_dict['id'], bucket_dict
 ```
 
 The `Regions` implementation is also pretty straightforward. 
@@ -125,5 +127,5 @@ You might also need to implement methods in the facade to fetch your data.
 
 ## Registering the service
 
-The last step is registering the service. To do so, simply add it to the list of services in the `ScoutSuite\providers\aws\services.py` file in the `__init__` method. Please keep the services sorted in alphabetical order.
+The last step is registering the service. To do so, simply add it to the list of services in the `ScoutSuite\providers\gcp\services.py` file in the `__init__` method. Please keep the services sorted in alphabetical order.
 
