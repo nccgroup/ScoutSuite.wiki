@@ -30,6 +30,7 @@ Once you've launched the server you can read the data it projects manually in or
 - `http://127.0.0.1:8000/api/full?key=` : Returns everything in the object specified, or everything if no object is specified.
 - `http://127.0.0.1:8000/api/data?key=` : Returns the type of the object specified and it's keys.
 - `http://127.0.0.1:8000/api/page?pagesize=1&page=1&key=` : Returns a page of the specified resource, page size and index must be given, first page is at index 0.
+
 When viewing an object of an object you must use separators between your keys, we've currently selected a symbol that no one seems to use '¤' although it could easily be changed.
 Here's an example of a full length query on Azure, the separator being translated : 
 `http://127.0.0.1:8000/api/page?pagesize=1&page=1&key=services%C2%A4network%C2%A4network_watchers`
