@@ -10,7 +10,7 @@
   * [Regions](#regions)
   * [VPCs](#vpcs)
 * [Azure](#azure)
-* [GCP (TODO)](#gcp-todo)
+* [GCP](#gcp)
 
 # Introduction
 One important component of Scout Suite is the resource configurations fetcher. The rule system is based entirely on analyzing those configurations. This article aims to be a comprehensive documentation of that component's architecture. The first section will discuss the architecture shared between the providers. The three subsequent sections will address the provider-specific architecture, respectively for Amazon Web Services (AWS), Azure and Google Cloud Platform (GCP).
@@ -80,6 +80,9 @@ You will need to pass the facade and the service name in the super constructor. 
 `Vpcs` works a bit like regions, but on another level. It will fetch children in the VPCs located in a given region. When calling `fetch_all` on the children, it will pass a region and a VPC id in the scope.
 
 # Azure
+
+Azure support only defines `AzureResources` that inherits from the base class `Resources` and `AzureCompositeResources` that inherits from `CompositeResources`. Although, those classes are currently empty (their implementation is just `pass`), they are used in the case where some Azure-specific processing could be defined and added to those classes.
+Currently, there's no hierarchy like AWS `Regions`, `VPCs` or GCP `Projects`, `Regions` and `Zones`.
 
 # GCP
 
