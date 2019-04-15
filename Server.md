@@ -24,6 +24,16 @@ The same principles as with Azure apply for AWS, although you'll want to replace
 ### GCP
 The same principles as with Azure apply for GCP, although you'll want to replace `azure -c` with `gcp AUTHENTICATION_METHOD`. For example : `gcp --user-account --serve` would launch the server to read a GCP report saved with SQLite.
 
+## Routes
+Once you've launched the server you can read the data it projects manually in order to debug. The routes available can be viewed in `core/server.py` but here's an overview of the routes currently accessible :
+- `http://127.0.0.1:8000/api/summary` : Returns all of the data excepted for the ones that scale up with the amount of resources. It allows the client to do a single request to fetch most of the information, afterwards we can use different routes for the data that increases with the size of an account.
+- `http://127.0.0.1:8000/api/full?key=` : Returns everything in the object specified, or everything if no object is specified.
+- `http://127.0.0.1:8000/api/data?key=` : Returns the type of the object specified and it's keys.
+- `http://127.0.0.1:8000/api/page?pagesize=1&page=1&key=` : Returns a page of the specified resource, page size and index must be given, first page is at index 0.
+When viewing an object of an object you must use separators between your keys, we've currently selected a symbol that no one seems to use '¤' although it could easily be changed.
+Here's an example of a full length query on Azure, the separator being translated : 
+`http://127.0.0.1:8000/api/page?pagesize=1&page=1&key=services%C2%A4network%C2%A4network_watchers`
+
 ## What's left
 - Make the --serve argument a subparser. This will require some changes as, right now, we need the provider object to find the filenames, which requires to log in.
 - Serve the html report too on the server. This is cleaner and would simplify a lot the host/port configuration.
