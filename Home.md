@@ -14,12 +14,13 @@ Assuming access to the desired APIs has already been configured on a machine (_e
 
 ```sh
 $ pip install scoutsuite
+$ scout <provider> --help
 ```
 
 2. Run the tool
 
 ```sh
-$ python scout.py <provider> <logging method>
+$ python scout.py <provider> --help
 ```
 
 3. Browse the HTML report that opens automatically in the default web browser
