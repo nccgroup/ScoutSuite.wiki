@@ -6,7 +6,7 @@ In addition to supporting custom rules and custom rulesets, Scout Suite enables 
 
 The Scout Suite HTML report is the UI that may be used to create a list of exceptions. The following screenshot is from the IAM dashboard in a test account. In this example, we will mark the IAM group that contains an inline policy as an exception (center rule on the 2nd row in the screenshot).
 
-![](https://github.com/nccgroup/Scout2/wiki/images/scout2-exceptions-001.png)
+![sc_2019-05-19_20h40m19s](https://user-images.githubusercontent.com/4206926/57986601-2f040400-7a77-11e9-89a0-56bdff6c506f.jpg)
 
 The first step is to click on this dashboard element to display the list of resources flagged by the rule. In this case, only one IAM group is not compliant. After clicking on the IAM group inline policy details, we see that one statement is a combination of "Allow" and "NotAction", as illustrated below.
 
@@ -29,7 +29,7 @@ This will cause a file download dialog to show up, in which you may rename the f
 In order to update the Scout Suite report, you will need to re-run Scout Suite. Because all the configuration has been fetched already, there is no need to re-do all the API calls. A local run may be performed with the following command:
 
 ```
-$ Scout Suite --profile <profile-name> --local --exceptions ~/Downloads/myexceptions.json --no-browser
+$ python scout.py aws --profile <profile-name> --local --exceptions ~/path/to/my_exceptions.json --no-browser
 ```
 
 The `--no-browser` option means that Scout Suite will not open the report in a new browser window, this is optional. If you choose to do so, you then need to refresh the Scout Suite report in your browser. After clicking on the link to view the IAM dashboard, you will be able to confirm that the list of exceptions has been taken in account.
