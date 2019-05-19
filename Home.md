@@ -1,4 +1,4 @@
-![](https://user-images.githubusercontent.com/17322874/52416892-a7424d00-2ab8-11e9-89fd-1010267ef2fb.png)
+![sc_2019-05-19_20h48m14s](https://user-images.githubusercontent.com/4206926/57986628-9b7f0300-7a77-11e9-948b-b3e639b8f544.jpg)
 
 # What is Scout Suite?
 
