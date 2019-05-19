@@ -7,6 +7,7 @@
 
 ```
 $ pip install scoutsuite
+$ scout.py --help
 ```
 
 # Installation from Git
@@ -17,5 +18,5 @@ $ cd ScoutSuite
 $ virtualenv -p python3 venv
 $ source venv/bin/activate
 $ pip install -r requirements.txt
-$ python Scout.py --help
+$ python scout.py --help
 ```
