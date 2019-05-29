@@ -11,6 +11,7 @@ The following policy can be used to run Scout with minimal privileges:
                 "cloudformation:DescribeStacks",
                 "cloudformation:GetStackPolicy",
                 "cloudformation:ListStacks",
+                "cloudformation:GetTemplate",
                 "cloudtrail:DescribeTrails",
                 "cloudtrail:GetEventSelectors",
                 "cloudtrail:GetTrailStatus",
