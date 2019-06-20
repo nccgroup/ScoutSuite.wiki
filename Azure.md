@@ -29,12 +29,14 @@ you can refer to https://docs.microsoft.com/en-us/cli/azure/authenticate-azure-c
 2. Run Scout with the `--service-principal` flag. 
 3. Scout will prompt you for the required information.
 
-### File-based Authentication
+#### File-Based Authentication
 
-1. Create a Service Principal for azure SDK. You can do this with azure-cli using
-    `az ad sp create-for-rbac --sdk-auth > mycredentials.json`.
+1. Create a Service Principal for azure SDK. You can do this with azure-cli by running:
+```sh
+az ad sp create-for-rbac --sdk-auth > mycredentials.json
+```
 2. Run Scout while providing it with the credentials file using
-    `--azure-file-auth path/to/credentials/file`.
+    `--azure-file-auth path/to/mycredentials.json`.
 
 ## Access control (IAM)
 
