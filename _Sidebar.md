@@ -12,7 +12,7 @@
   * [Export Scout Suite data](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Exporting-and-Programmatically-Access-of-Scout-Suite-Data)
 * Understanding the architecture
   * [Overview](https://github.com/nccgroup/ScoutSuite/wiki/Architecture-overview)
-  * [Resources fecthing system](https://github.com/nccgroup/ScoutSuite/wiki/Resources-fetching-system-architecture)
+  * [Resources fetching system](https://github.com/nccgroup/ScoutSuite/wiki/Resources-fetching-system-architecture)
   * [Server](https://github.com/nccgroup/ScoutSuite/wiki/Server)
 * How to Contribute
   * [Add support for a new provider](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-provider)
