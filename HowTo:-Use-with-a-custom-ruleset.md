@@ -38,11 +38,11 @@ In this example, the rule takes two arguments:
 With the new ruleset created, you may use pass it to Scout Suite using the `--ruleset` command line argument, as illustrated below.
 
 ```sh
-$ Scout aws --ruleset myruleset.json
+$ scout aws --ruleset myruleset.json
 ```
 
 If you already fetched the data and just wish to tweak the results, you may run a local analysis of the previously downloaded configuration using the `--local` argument.
 
 ```sh
-$ Scout aws --local --ruleset myruleset.json
+$ scout aws --local --ruleset myruleset.json
 ```
