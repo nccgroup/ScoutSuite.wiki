@@ -13,7 +13,9 @@ In the following section, we will discuss in further details various configurati
 
 Using a computer already configured to use the AWS CLI, you may use Scout using the following command:
 
-    $ python Scout.py aws
+```sh
+$ python scout.py aws
+```
 
 **Note:** EC2 instances with an IAM role fit in this category.
 
@@ -68,8 +70,6 @@ source_profile = profile2
 ```
 
 In this example, two IAM roles have been configured and associated with a profile for which credentials have already been configured in the `~/.aws/credentials` file. Using Scout Suite (or the AWS CLI) with the `--profile profile1-demorole` will result in an API call to `sts:assumerole` be made, short-lived credentials be stored under the `~/.aws/cli/cache` folder, and the tool to run in the role's context.
-
-In the event of profile1-demorole and profile1 requires MFA, Scout Suite will prompt the user for their MFA code. In case the source profile does not specify an MFA device, the call to `sts:assumerole` will happen automatically. Note that role credentials are only valid for one hour. As a result, Scout Suite will re-assume the role if the cached credentials have expired.
 
 ### Option: environment variables
 
