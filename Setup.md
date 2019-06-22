@@ -3,16 +3,18 @@
 1. python
 2. python-pip
 
-# Installation from pip
+# Installation via PIP
 
-```
+```sh
+$ virtualenv -p python3 venv
+$ source venv/bin/activate
 $ pip install scoutsuite
-$ scout.py --help
+$ scout --help
 ```
 
 # Installation from Git
 
-```
+```sh
 $ git clone https://github.com/nccgroup/ScoutSuite
 $ cd ScoutSuite
 $ virtualenv -p python3 venv
