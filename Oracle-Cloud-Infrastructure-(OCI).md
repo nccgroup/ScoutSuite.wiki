@@ -5,5 +5,5 @@
 Using an existing profile configured locally:
 
 ```sh
-$ python scout.py oci --profile <profile?
+$ python scout.py oci --profile <profile>
 ```
