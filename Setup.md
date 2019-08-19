@@ -1,7 +1,8 @@
 # Requirements
 
-1. python
-2. python-pip
+- python
+- python-pip
+  - We recommend using a virtual environment
 
 # Installation via PIP
 
