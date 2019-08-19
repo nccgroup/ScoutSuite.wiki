@@ -11,7 +11,9 @@ The required libraries can be found in the
 
 We recommend using a virtual environment.
 
-# Installation via PIP
+# Installation
+
+## Via PIP
 
 ```sh
 $ virtualenv -p python3 venv
@@ -20,7 +22,7 @@ $ pip install scoutsuite
 $ scout --help
 ```
 
-# Installation from Git
+## Via Git
 
 ```sh
 $ git clone https://github.com/nccgroup/ScoutSuite
@@ -30,3 +32,9 @@ $ source venv/bin/activate
 $ pip install -r requirements.txt
 $ python scout.py --help
 ```
+
+# Computing resources
+
+Scout Suite is a multi-threaded tool that fetches and stores your cloud account's configuration settings in memory during runtime. It is expected that the tool will run with no issues on any modern laptop or equivalent VM. 
+
+**Note** that running Scout Suite in a VM with limited computing resources such as an AWS `t2.micro` instance is not intended and may result in the process being killed.
