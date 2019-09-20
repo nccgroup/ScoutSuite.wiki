@@ -28,6 +28,7 @@ The following policy can be used to run Scout with minimal privileges:
                 "ec2:DescribeFlowLogs",
                 "ec2:DescribeImages",
                 "ec2:DescribeInstances",
+                "ec2:DescribeRegions",
                 "ec2:DescribeNetworkAcls",
                 "ec2:DescribeNetworkInterfaceAttribute",
                 "ec2:DescribeNetworkInterfaces",
