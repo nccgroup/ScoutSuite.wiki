@@ -9,7 +9,7 @@ Scout Suite was designed to work seamlessly on machines used to make AWS API cal
 
 In the following section, we will discuss in further details various configurations for AWS.
 
-It's important to note that Scout leverages [boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/configuration.html) to handle authentication. When in doubt, please refer to this document.
+**It is important to note that Scout leverages [boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/guide/configuration.html) to handle authentication. When in doubt, please refer to this document.**
 
 ## Simple usage
 
