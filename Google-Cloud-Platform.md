@@ -39,7 +39,7 @@ $ python scout.py gcp --service-account </PATH/TO/KEY_FILE.JSON>
 By default, only the inferred default Project will be scanned.
 
 To scan a GCP ...
-- Organization, use the `organization-id <ORGANIZATION ID>` argument
-- Folder, use the `folder-id <FOLDER ID>` argument.
-- Project, use the `project-id <PROJECT ID>` argument
+- Organization, use the `--organization-id <ORGANIZATION ID>` argument
+- Folder, use the `--folder-id <FOLDER ID>` argument.
+- Project, use the `--project-id <PROJECT ID>` argument
 - All projects that a user/service account has access to, use the `--all-projects` flags.
