@@ -1,7 +1,7 @@
 * [Home](https://github.com/nccgroup/ScoutSuite/wiki)
 * Getting Started
   * [Setup](https://github.com/nccgroup/ScoutSuite/wiki/Setup)
-  * Credentials configuration and usage
+  * Configuration and usage
       * [AWS](https://github.com/nccgroup/ScoutSuite/wiki/Amazon-Web-Services)
          * [Minimal Policy](https://github.com/nccgroup/ScoutSuite/wiki/AWS-Minimal-Privileges-Policy)
       * [Azure](https://github.com/nccgroup/ScoutSuite/wiki/Azure)
