@@ -130,13 +130,11 @@ So now that we've implemented a provider, we can [implement services](https://gi
 # Provider implementation checklist
 If you implement a new provider, you can use this checklist in your GitHub issue.
 
-```md
-- [ ] Install the dependencies
-- [ ] Implement `authentication_strategy.py`
-- [ ] Implement `provider.py`
-- [ ] Implement `services.py`
-- [ ] Create `metadata.json`
-- [ ] Add support for your provider in the CLI
-- [ ] Implement UI elements if needed
-- [ ] Write documentation
-```
+- Install the dependencies
+- Implement `authentication_strategy.py`
+- Implement `provider.py`
+- Implement `services.py`
+- Create `metadata.json`
+- Add support for your provider in the CLI
+- Implement UI elements if needed
+- Write documentation
