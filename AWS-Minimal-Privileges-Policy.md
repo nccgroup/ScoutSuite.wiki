@@ -92,6 +92,7 @@ The following policy can be used to run Scout with minimal privileges:
                 "rds:DescribeDBSnapshotAttributes",
                 "rds:DescribeDBSnapshots",
                 "rds:DescribeDBSubnetGroups",
+                "rds:ListTagsForResource",
                 "redshift:DescribeClusterParameterGroups",
                 "redshift:DescribeClusterParameters",
                 "redshift:DescribeClusterSecurityGroups",
