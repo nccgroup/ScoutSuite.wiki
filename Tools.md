@@ -1,5 +1,3 @@
-# Tools
-
 This section documents tools which help contribute to the project.
 
 ## process_raw_response.py
