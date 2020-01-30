@@ -1,5 +1,7 @@
 # Introduction
 
+**Note** that the [process_raw_response.py](https://github.com/nccgroup/ScoutSuite/wiki/Tools#process_raw_responsepy) script can help automate a large part of the below.
+
 After fetching additional resources, additional work in necessary in order to be able to visualize the resources in the HTML report: creation of a new AngularJS partial that corresponds to the new type of resources that have been fetched.
 
 Any partial declared under ```ScoutSuite/output/data/html/partials``` will be included in the generated HTML report; however, for clarity and consistency in the code, the naming convention for files that declare partials is as follow: ```services.<service_name>(.regions.id.)(.vpcs.id).<resource_name>.html```
