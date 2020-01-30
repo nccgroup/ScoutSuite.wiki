@@ -27,33 +27,32 @@ user_dict['principal_type'] = raw_user.principal_type
 user_dict['can_delegate'] = raw_user.can_delegate
 return user_dict['id'], user_dict
 
-
 <!-- aad users -->
-<script id="services.aad.None.id.users.partial" type="text/x-handlebars-template">
+<script id="services.aad.users.partial" type="text/x-handlebars-template">
     <div id="resource-name" class="list-group-item active">
         <h4 class="list-group-item-heading">{{name}}</h4>
     </div>
     <div class="list-group-item">
         <h4 class="list-group-item-heading">Information</h4>
-        <div class="list-group-item-text item-margin">Additional Properties: <span id="aad.None.{{None}}.users.{{@key}}.additional_properties"><samp>{{value_or_none additional_properties}}</samp></span></div>
-        <div class="list-group-item-text item-margin">Id: <span id="aad.None.{{None}}.users.{{@key}}.id"><samp>{{value_or_none id}}</samp></span></div>
-        <div class="list-group-item-text item-margin">Name: <span id="aad.None.{{None}}.users.{{@key}}.name"><samp>{{value_or_none name}}</samp></span></div>
-        <div class="list-group-item-text item-margin">Type: <span id="aad.None.{{None}}.users.{{@key}}.type"><samp>{{value_or_none type}}</samp></span></div>
-        <div class="list-group-item-text item-margin">Scope: <span id="aad.None.{{None}}.users.{{@key}}.scope"><samp>{{value_or_none scope}}</samp></span></div>
-        <div class="list-group-item-text item-margin">Role Definition Id: <span id="aad.None.{{None}}.users.{{@key}}.role_definition_id"><samp>{{value_or_none role_definition_id}}</samp></span></div>
-        <div class="list-group-item-text item-margin">Principal Id: <span id="aad.None.{{None}}.users.{{@key}}.principal_id"><samp>{{value_or_none principal_id}}</samp></span></div>
-        <div class="list-group-item-text item-margin">Principal Type: <span id="aad.None.{{None}}.users.{{@key}}.principal_type"><samp>{{value_or_none principal_type}}</samp></span></div>
-        <div class="list-group-item-text item-margin">Can Delegate: <span id="aad.None.{{None}}.users.{{@key}}.can_delegate"><samp>{{value_or_none can_delegate}}</samp></span></div>
+        <div class="list-group-item-text item-margin">Additional Properties: <span id="aad.users.{{@key}}.additional_properties"><samp>{{value_or_none additional_properties}}</samp></span></div>
+        <div class="list-group-item-text item-margin">Id: <span id="aad.users.{{@key}}.id"><samp>{{value_or_none id}}</samp></span></div>
+        <div class="list-group-item-text item-margin">Name: <span id="aad.users.{{@key}}.name"><samp>{{value_or_none name}}</samp></span></div>
+        <div class="list-group-item-text item-margin">Type: <span id="aad.users.{{@key}}.type"><samp>{{value_or_none type}}</samp></span></div>
+        <div class="list-group-item-text item-margin">Scope: <span id="aad.users.{{@key}}.scope"><samp>{{value_or_none scope}}</samp></span></div>
+        <div class="list-group-item-text item-margin">Role Definition Id: <span id="aad.users.{{@key}}.role_definition_id"><samp>{{value_or_none role_definition_id}}</samp></span></div>
+        <div class="list-group-item-text item-margin">Principal Id: <span id="aad.users.{{@key}}.principal_id"><samp>{{value_or_none principal_id}}</samp></span></div>
+        <div class="list-group-item-text item-margin">Principal Type: <span id="aad.users.{{@key}}.principal_type"><samp>{{value_or_none principal_type}}</samp></span></div>
+        <div class="list-group-item-text item-margin">Can Delegate: <span id="aad.users.{{@key}}.can_delegate"><samp>{{value_or_none can_delegate}}</samp></span></div>
     </div>
 </script>
 
 <script>
-    Handlebars.registerPartial("services.aad.None.id.users", $("#services\\.aad\\.None\\.id\\.users\\.partial").html());
+    Handlebars.registerPartial("services.aad.users", $("#services\\.aad\\.users\\.partial").html());
 </script>
 
 <!-- Single aad user template -->
 <script id="single_aad_user-template" type="text/x-handlebars-template">
-    {{> modal-template template='services.aad.None.id.users'}}
+    {{> modal-template template='services.aad.users'}}
 </script>
 <script>
     var single_aad_user_template = Handlebars.compile($("#single_aad_user-template").html());
