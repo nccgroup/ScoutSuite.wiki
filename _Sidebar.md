@@ -23,6 +23,6 @@
   * [Add Support for a New Provider](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-provider)
   * [Create a New Rule](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-new-rule)
   * [Fetch a New Service](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-service)
-  * [Display a New Resource](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-custom-partial-for-new-
+  * [Display a New Resource](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-custom-partial-for-new-resources)
   * [Tools](https://github.com/nccgroup/ScoutSuite/wiki/Tools)
 * [FAQ](https://github.com/nccgroup/ScoutSuite/wiki/FAQ)
