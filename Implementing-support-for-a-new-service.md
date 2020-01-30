@@ -7,6 +7,8 @@
 # Introduction
 This guide describes the process of implementing support for a new service for Amazon Web Services (AWS), Azure and Google Cloud Platform (GCP).
 
+**Note** that the [process_raw_response.py](https://github.com/nccgroup/ScoutSuite/wiki/Tools#process_raw_responsepy) script can help automate this task.
+
 # AWS
 
 For this example, we will implement the AWS Lambda service. 
