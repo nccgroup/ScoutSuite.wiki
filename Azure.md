@@ -76,7 +76,7 @@ application permissions](https://docs.microsoft.com/en-us/azure/active-directory
 
 The following screenshot shows the required configuration:
 
-![sc_2020-01-31_17h13m40s](https://user-images.githubusercontent.com/4206926/73555207-75ef2980-444d-11ea-96b8-47e6e909aab7.jpg)
+![Service Principal Directory Permissions](https://user-images.githubusercontent.com/4206926/73562458-77bfe980-445b-11ea-9041-86b6c6bd71c3.jpg)
 
 ## Options
 
