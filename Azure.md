@@ -59,7 +59,7 @@ Scout will require the `Reader` role over all the subscriptions to assess.
 
 To run Scout Suite against an Azure user with MFA enabled, there are two options:
 
-- Azure CLI. 
+- Azure CLI
   - Install the CLI: https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest
   - Run `az login` to log the CLI into your account. This will open a web browser and let you log in
   - Run Scout with the Azure `--cli` option
