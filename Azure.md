@@ -69,11 +69,10 @@ To run Scout Suite against an Azure user with MFA enabled, there are two options
 
 Scout will require that the provided credentials have the `Reader` role over all the subscriptions to assess. 
 
-Additionally, when running Scout with Service Principals, the following [Microsoft Graph application permissions](https://docs.microsoft.com/en-us/graph/permissions-reference) are required:
+Additionally, when running Scout with Service Principals, the following [Azure Active Directory Graph API
+application permissions](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-graph-api) is required:
 
 - `Directory.Read.All`
-- `Group.Read.All`
-- `User.Read.All`
 
 The following screenshot shows the required configuration:
 
