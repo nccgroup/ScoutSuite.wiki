@@ -36,7 +36,7 @@ you can refer to https://docs.microsoft.com/en-us/cli/azure/authenticate-azure-c
 az ad sp create-for-rbac --sdk-auth > mycredentials.json
 ```
 2. Run Scout while providing it with the credentials file using
-    `--azure-file-auth path/to/mycredentials.json`.
+    `--file-auth path/to/mycredentials.json`.
 
 ## Permissions
 
