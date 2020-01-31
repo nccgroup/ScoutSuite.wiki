@@ -1,5 +1,11 @@
 # Azure <img src="https://user-images.githubusercontent.com/17322874/55969424-c477d100-5c4b-11e9-9e51-90ff16c2e6cb.png" width="5%"></img>
 
+# Table of contents
+* [Authentication](#authentication)
+* [AWS](#aws)
+* [Azure](#azure)
+* [GCP](#gcp)
+
 ## Authentication
 
 There are a number of ways to run Scout against an Azure tenant.
