@@ -3,6 +3,7 @@
 # Table of contents
 * [Authentication](#Authentication)
 * [Permissions](#Permissions)
+* [Parameters](#Parameters)
 
 ## Authentication
 
@@ -67,3 +68,13 @@ To run Scout Suite against an Azure user with MFA enabled, there are two options
 ## Permissions
 
 Scout will require the `Reader` role over all the subscriptions to assess. 
+
+## Parameters
+
+### Subscriptions
+
+- By default, Scout will query the subscriptions to which the provided credentials have access to, and use the first one in the list.
+  - For some modes of authentication (i.e. Service Principal, or user credentials via Browser, the tenant ID must be provided).
+- The `--subscriptions` option can be used to scan a number of subscriptions in one execution.
+  - e.g. `--subscriptions 11111111-2222-3333-4444-555555555555 66666666-7777-8888-9999-000000000000`
+- The `--all-subscriptions` option can be used to scan all the subscriptions to which the provided credentials have access.
