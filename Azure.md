@@ -3,7 +3,7 @@
 # Table of contents
 * [Authentication](#Authentication)
 * [Permissions](#Permissions)
-* [Parameters](#Parameters)
+* [CLI Options](#CLI Options)
 
 ## Authentication
 
@@ -69,7 +69,7 @@ To run Scout Suite against an Azure user with MFA enabled, there are two options
 
 Scout will require the `Reader` role over all the subscriptions to assess. 
 
-## Parameters
+## CLI Options
 
 ### Subscriptions
 
