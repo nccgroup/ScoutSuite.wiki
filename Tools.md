@@ -10,8 +10,8 @@ To get a raw object, you can use a debugger. For example, using [PyCharm](https:
 
 You could then pass the value to the script, also providing the provider, service and resource name:
 
-```python
-python tools/process_raw_response.py -p azure -s aad -n user -v "{'additional_properties': {}, 'id': '/subscriptions[redacted]', 'name': '[redacted]', 'type': 'Microsoft.Authorization/roleAssignments', 'scope': '/subscriptions/[redacted]', 'role_definition_id': '/subscriptions/[redacted]', 'principal_id': '[redacted]', 'principal_type': 'User', 'can_delegate': None}"
+```shell
+$ python tools/process_raw_response.py -p azure -s aad -n user -v "{'additional_properties': {}, 'id': '/subscriptions[redacted]', 'name': '[redacted]', 'type': 'Microsoft.Authorization/roleAssignments', 'scope': '/subscriptions/[redacted]', 'role_definition_id': '/subscriptions/[redacted]', 'principal_id': '[redacted]', 'principal_type': 'User', 'can_delegate': None}"
 
 user_dict = {}
 user_dict['additional_properties'] = raw_user.additional_properties
@@ -60,3 +60,10 @@ return user_dict['id'], user_dict
 Taking the example above, the first part of the output would be written into the `_parse_user` method, and the second one into the `services.aad.users.html` partial.
 
 In a number of cases, the resource in question will have a parent node. This is the case of resources within AWS VPCs, Azure Subscriptions, etc. In these cases, you can pass the value with the optional `-a` parameter, and the additional node will be included in the partial's paths.
+
+e.g.:
+
+```shell
+$ python tools/process_raw_response.py -p azure -s appservice -n web_app -a subscriptions -v "{[redacted]}"
+```
+
