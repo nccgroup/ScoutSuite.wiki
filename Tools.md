@@ -57,6 +57,6 @@ return user_dict['id'], user_dict
 </script>
 ```
 
-Taking the example above, the first part of the output would be written into the `_parse_role_assignment` method, and the second one into the `services.arm.subscriptions.id.roles.html` partial.
+Taking the example above, the first part of the output would be written into the `_parse_user` method, and the second one into the `services.aad.users.html` partial.
 
 In a number of cases, the resource in question will have a parent node. This is the case of resources within AWS VPCs, Azure Subscriptions, etc. In these cases, you can pass the value with the optional `-a` parameter, and the additional node will be included in the partial's paths.
