@@ -155,11 +155,13 @@ introduced a variety of advanced usage throughout this article. The following is
 a complete list of rule attributes that may be defined in the JSON rule
 definition:
 
-* description: A brief description of the rule, displayed on the service's dashboard.
-* rationale: a brief explanation of why the rule matters, displayed when placing the mouse cursor over the ? icon in the service dashboard.
-* path: The path to the resources for which the rule applies. `id` is used when iteration over all items in a list or dictionary should be applied.
-* display_path: The path to the parent resource that must be displayed when inspecting the rule's results.
-* dashboard_name: The human-friendly name of the resources that are checked, displayed on the service's dashboard.
-* conditions: A list of conditions that, if met, will result in the resource to be flagged.
-* id_suffix: If a custom HTML view has been created, this is used to enable color highlighting.
-
+* `description`: A brief description of the rule, displayed on the service's dashboard.
+* `rationale`: a brief explanation of why the rule matters, displayed when placing the mouse cursor over the ? icon in the service dashboard.
+* `path`: The path to the resources for which the rule applies. `id` is used when iteration over all items in a list or dictionary should be applied.
+* `display_path`: The path to the parent resource that must be displayed when inspecting the rule's results.
+* `dashboard_name`: The human-friendly name of the resources that are checked, displayed on the service's dashboard.
+* `conditions`: A list of conditions that, if met, will result in the resource to be flagged.
+* `id_suffix`: If a custom HTML view has been created, this is used to enable color highlighting.
+* `remediation`: A general set of instructions for how to fix this finding (if possible).
+* `compliance`: A list of objects explaining which compliance measure, version, and reference point to look towards to understand.
+* `references`: A list (`[]`) of URL links to reference documents for this finding.
