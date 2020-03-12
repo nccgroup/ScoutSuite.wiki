@@ -11,7 +11,7 @@
       * [OpenStack](https://github.com/nccgroup/ScoutSuite/wiki/OpenStack)
   * [Docker](https://github.com/nccgroup/ScoutSuite/wiki/Docker-Image)
 * Advanced Usage
-  * [Trusted CIDRs](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-custom-ruleset)
+  * [Trusted CIDRs](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-list-of-trusted-CIDRs)
   * [Custom Rulesets](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-custom-ruleset)
   * [Exceptions Files](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-and-use-a-list-of-exceptions)
   * [Exporting Report Data](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Exporting-and-Programmatically-Access-of-Scout-Suite-Data)
