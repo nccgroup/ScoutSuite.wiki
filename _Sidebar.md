@@ -12,9 +12,9 @@
   * [Docker](https://github.com/nccgroup/ScoutSuite/wiki/Docker-Image)
 * Advanced Usage
   * [Trusted CIDRs](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-list-of-trusted-CIDRs)
-  * [Custom Rulesets](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-custom-ruleset)
-  * [Exceptions Files](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-and-use-a-list-of-exceptions)
-  * [Exporting Report Data](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Exporting-and-Programmatically-Access-of-Scout-Suite-Data)
+  * [Custom Rulesets](https://github.com/nccgroup/ScoutSuite/wiki/Using-a-Custom-Ruleset)
+  * [Exceptions Files](https://github.com/nccgroup/ScoutSuite/wiki/Creating-and-Using-an-Exceptions-File)
+  * [Exporting Report Data](https://github.com/nccgroup/ScoutSuite/wiki/Exporting-and-Programmatically-Accessing-the-Report)
 * Understanding the Architecture
   * [Overview](https://github.com/nccgroup/ScoutSuite/wiki/Architecture-overview)
   * [Resource Fetching System](https://github.com/nccgroup/ScoutSuite/wiki/Resources-fetching-system-architecture)
