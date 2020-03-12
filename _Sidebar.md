@@ -10,10 +10,11 @@
       * [OCI](https://github.com/nccgroup/ScoutSuite/wiki/Oracle-Cloud-Infrastructure-(OCI))
       * [OpenStack](https://github.com/nccgroup/ScoutSuite/wiki/OpenStack)
   * [Docker](https://github.com/nccgroup/ScoutSuite/wiki/Docker-Image)
-* How to...
-  * [Use With a New Ruleset](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-custom-ruleset)
-  * [Use With Exceptions](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-and-use-a-list-of-exceptions)
-  * [Export Report Data](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Exporting-and-Programmatically-Access-of-Scout-Suite-Data)
+* Advanced Usage
+  * [Trusted CIDRs](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-custom-ruleset)
+  * [Custom Rulesets](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-custom-ruleset)
+  * [Exceptions Files](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-and-use-a-list-of-exceptions)
+  * [Exporting Report Data](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Exporting-and-Programmatically-Access-of-Scout-Suite-Data)
 * Understanding the Architecture
   * [Overview](https://github.com/nccgroup/ScoutSuite/wiki/Architecture-overview)
   * [Resource Fetching System](https://github.com/nccgroup/ScoutSuite/wiki/Resources-fetching-system-architecture)
