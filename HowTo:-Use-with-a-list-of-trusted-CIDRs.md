@@ -24,18 +24,18 @@ The `awsrecipes_create_ip_ranges.py` [tool](https://github.com/nccgroup/AWS-reci
 
 NCC Group published a blog post with additional information about usage of this tool. The blog post is available at https://www.nccgroup.trust/us/about-us/newsroom-and-events/blog/2015/november/efficient-review-of-aws-security-groups.
 
-# Step 2: Provide the list of custom CIDRs to Scout2
+# Step 2: Provide the list of custom CIDRs to Scout
 
-By default, Scout2 displays the `name` attribute of each CIDR. Running the following results in the CIDR name to be displayed in parenthesis next to the CIDR in each of the security group grants.
+By default, Scout displays the `name` attribute of each CIDR. Running the following results in the CIDR name to be displayed in parenthesis next to the CIDR in each of the security group grants.
 
 ```
-$ Scout2 --ip-ranges ip-ranges-demo.json
+$ python scout.py --ip-ranges ip-ranges-demo.json
 ```
 
 In the event that you used an different attribute than name, for example, `office_name`. You may 
 
 ```
-$ Scout2 --ip-ranges ip-ranges-demo.json --ip-ranges-name-key office_name
+$ python scout.py --ip-ranges ip-ranges-demo.json --ip-ranges-name-key office_name
 ```
 
 ![](https://github.com/nccgroup/Scout2/wiki/images/scout2-cidr-name-display-001.png)
@@ -55,7 +55,7 @@ To ease review of security groups, it is possible to enable custom rules that fl
 With this custom ruleset and the list of trusted CIDRs, it is then possible to run Scout2 with the following command. This will result in not only documenting the CIDRs, but creating a new entry in the EC2 dashboard to list only security groups that have an CIDR grant referencing an unknown CIDR.
 
 ```
-$ Scout2 --ip-ranges my-ip-ranges.json --ruleset my-ruleset.json
+$ python scout.py --ip-ranges my-ip-ranges.json --ruleset my-ruleset.json
 ```
 
 ![](https://github.com/nccgroup/Scout2/wiki/images/scout2-unknown-cidr-dashboard.png)
