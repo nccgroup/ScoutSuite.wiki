@@ -30,11 +30,4 @@ $ pip install -r requirements.txt
 $ python scout.py --help
 ```
 
-You can then browse the HTML report that opens automatically in the default web browser
-
-### Advanced usage
-
-1. Generate a list of trusted IP ranges
-2. Generate a custom ruleset
-3. Generate a list of exceptions (findings to exclude from the report)
-4. Provide the above when running Scout
+You can then browse the HTML report that opens automatically in the default web browser.
