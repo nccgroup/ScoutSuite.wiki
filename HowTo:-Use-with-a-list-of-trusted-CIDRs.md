@@ -1,6 +1,6 @@
 # Introduction
 
-Scout2 supports loading trusted CIDRs from a json file formatted in a fashion similar to [AWS' public IP ranges](http://docs.aws.amazon.com/general/latest/gr/aws-ip-ranges.html). At a high level, the file should is expected to look as follow.
+Scout supports loading trusted CIDRs from a json file formatted in a fashion similar to [AWS' public IP ranges](http://docs.aws.amazon.com/general/latest/gr/aws-ip-ranges.html). At a high level, the file should is expected to look as follow.
 
 ```
 {
