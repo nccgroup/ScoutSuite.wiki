@@ -16,8 +16,6 @@ You can also use this to get help on a specific provider:
 
     $ python scout.py PROVIDER --help
 
-For further details, checkout our Wiki pages at <https://github.com/nccgroup/ScoutSuite/wiki>.
-
 After performing a number of API calls, Scout will create a local HTML report and open it in the default browser.
 
 Also note that the command line will try to infer the argument name if possible when receiving partial switch. For
@@ -40,5 +38,3 @@ Assuming you already have your provider's CLI up and running you should have you
 ### [Google Cloud Platform](https://github.com/nccgroup/ScoutSuite/wiki/Google-Cloud-Platform)
 
     $ python scout.py gcp --user-account
-
-Additional information can be found in the [wiki](https://github.com/nccgroup/ScoutSuite/wiki).
