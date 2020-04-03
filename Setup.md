@@ -1,5 +1,7 @@
 # Requirements
 
+Assuming access to the desired APIs has already been configured on a machine (_e.g._ the provider's CLI has been set up), then installing and using Scout Suite should be trivial.
+
 Scout Suite is written in Python and supports the following versions:
 
 -   3.5
