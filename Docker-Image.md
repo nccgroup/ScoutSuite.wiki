@@ -1,9 +1,9 @@
-## Install
+# Install
 
 1. Clone the repository, and `cd` to the directory
 1. `docker build -t scoutsuite:latest .`
 
-## Run
+# Run
 
 ```sh
 docker run --rm -t \
