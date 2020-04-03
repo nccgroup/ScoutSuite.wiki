@@ -5,6 +5,7 @@ Scout Suite is written in Python and supports the following versions:
 -   3.5
 -   3.6
 -   3.7
+-   3.8
 
 The required libraries can be found in the
 [requirements.txt](https://github.com/nccgroup/ScoutSuite/blob/master/requirements.txt) file.
@@ -21,6 +22,10 @@ $ source venv/bin/activate
 $ pip install scoutsuite
 $ scout --help
 ```
+
+### Demo
+
+![Installation via pip](https://user-images.githubusercontent.com/13310971/77860292-718c8600-71dc-11ea-96d6-cb6bdac54eea.gif)
 
 ## Via Git
 
