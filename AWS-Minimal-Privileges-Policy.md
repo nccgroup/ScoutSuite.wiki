@@ -43,6 +43,8 @@ The following policy can be used to run Scout with minimal privileges:
                 "ec2:DescribeVpcs",
                 "ec2:DescribeVpnConnections",
                 "ec2:DescribeVpnGateways",
+                "eks:DescribeCluster",
+                "eks:ListClusters",
                 "elasticache:DescribeCacheClusters",
                 "elasticache:DescribeCacheParameterGroups",
                 "elasticache:DescribeCacheSecurityGroups",
