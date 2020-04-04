@@ -27,7 +27,7 @@ $ scout --help
 
 ### Demo
 
-![Installation via pip](https://user-images.githubusercontent.com/13310971/77860292-718c8600-71dc-11ea-96d6-cb6bdac54eea.gif)
+![Installation via pip](https://user-images.githubusercontent.com/13310971/78389081-209bd980-75b0-11ea-9a17-dc75c639db2a.gif)
 
 ## Via Git
 
