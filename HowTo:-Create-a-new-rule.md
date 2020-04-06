@@ -10,8 +10,8 @@ The following is a complete list of rule attributes that may be defined in the J
 * `compliance`: A list of objects explaining which compliance measure, version, and reference point to look towards to understand.
 * `references`: A list (`[]`) of URL links to reference documents for this finding.
 * `dashboard_name` (required): The human-friendly name of the resources that are checked, displayed on the service's dashboard.
-* `display_path`: The path to the parent resource that must be displayed when inspecting the rule's results. This is useful then the `path` the rule applies to differs.
-* `path` (required): The path to the resources for which the rule applies. `id` is used when iteration over all items in a list or dictionary should be applied.
+* `display_path`: The path to the parent resource that must be displayed when inspecting the rule's results. This is useful then the `path` the rule applies to differs. If this value is not provided, clicking on the finding will default to the value defined in `path.
+* `path` (required): The path to the resources for which the rule applies. `id` is used when iteration over all items in a list or dictionary should be applied. Defines the resources that will be displayed when clicking on a finding in the dashboard.
 * `conditions` (required): A list of conditions that, if met, will result in the resource to be flagged.
 * `id_suffix`: If a custom HTML view has been created, this is used to enable color highlighting based on HTML IDs.
 * `class_suffix`: If a custom HTML view has been created, this is used to enable color highlighting based on HTML classes.
