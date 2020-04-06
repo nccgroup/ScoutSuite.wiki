@@ -1,4 +1,4 @@
-This section documents tools which help contribute to the project.
+This section documents [tools](https://github.com/nccgroup/ScoutSuite/blob/master/tools/README.md) which help contribute to the project.
 
 ## process_raw_response.py
 
