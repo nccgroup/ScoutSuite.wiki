@@ -92,6 +92,7 @@ To avoid code duplication, conditions that are used in multiple rules may be dec
     "and",
     [ "path_to_value_1", "equal", "trigger_value_1" ],
     [ "_INCLUDE_(conditions/condition-filename.json)", "", ""]
+]
 ```
 
 Where the files stored under `ScoutSuite/providers/<provider>/rules/conditions/condition-filename.json` contains the following payload:
