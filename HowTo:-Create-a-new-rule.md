@@ -1,5 +1,3 @@
-# Scout Suite Rules
-
 Scout Suite rules use a recursive engine and a battery of test cases, which means no Python or coding skills are necessary to create or modify a rule; however, understanding of Scout Suite's data structure may be necessary if you're starting from scratch.
 
 # Rule Attributes
@@ -18,9 +16,9 @@ The following is a complete list of rule attributes that may be defined in the J
 * `id_suffix`: If a custom HTML view has been created, this is used to enable color highlighting based on HTML IDs.
 * `class_suffix`: If a custom HTML view has been created, this is used to enable color highlighting based on HTML classes.
 
-# Minimal Scout Suite rule definition
+# Minimal Rule Definition
 
-All Scout Suite rules are defined under `AWSScout Suite/rules/data/findings/`. The following snippet is the entire definition of the `User without MFA` rule. Let's have a look at the various values that are defined to make it work:
+All Scout Suite rules are defined under `ScoutSuite/providers/<provider>/rules/findings/`. The following snippet is the entire definition of the `User without MFA` rule. Let's have a look at the various values that are defined to make it work:
 
 * description: A brief description of the rule, displayed on the service's dashboard.
 * path: The path to the resources for which the rule applies. `id` is used when iteration over all items in a list or dictionary should be applied.
@@ -96,7 +94,7 @@ To avoid code duplication, conditions that are used in multiple rules may be dec
     [ "_INCLUDE_(conditions/condition-filename.json)", "", ""]
 ```
 
-Where the files stored under `AWSScout Suite/rules/data/conditions/condition-filename.json` contains the following payload:
+Where the files stored under `ScoutSuite/providers/<provider>/rules/conditions/condition-filename.json` contains the following payload:
 
 ```json
 {
@@ -104,20 +102,29 @@ Where the files stored under `AWSScout Suite/rules/data/conditions/condition-fil
 }
 ```
 
-# Defining dynamic test values
+# Defining Dynamic Test Values
 
-Sometimes, it can be necessary to perform tests against dynamic values. The `_GET_VALUE_AT_` macro can help to parameterize the rule at runtime. For example, the rule defined in `AWSScout Suite/rules/data/findings/ec2-security-group-opens-all-ports-to-self.json`, which flags security groups that create a virtually flat network between all instances associated with the group, is defined as follow:
+Sometimes, it can be necessary to perform tests against dynamic values. The `_GET_VALUE_AT_` macro can help to parameterize the rule at runtime. For example, the rule defined in `ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-all-ports-to-self.json`, which flags security groups that create a virtually flat network between all instances associated with the group, is defined as follow:
 
 ```json
 {
-    "description": "Unrestricted network traffic within security group",
-    "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.security_groups.id",
+    "description": "Unrestricted Network Traffic within Security Group",
     "dashboard_name": "Rules",
-    "conditions": [ "and",
-        [ "_INCLUDE_(conditions/security-group-opens-all-ports.json)", "", ""],
-        [ "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.security_groups.id.GroupId", "equal", "_GET_VALUE_AT_(ec2.regions.id.vpcs.id.security_groups.id)" ]
-    ],
-    "display_path": "ec2.regions.id.vpcs.id.security_groups.id"
+    "display_path": "ec2.regions.id.vpcs.id.security_groups.id",
+    "path": "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.security_groups.id",
+    "conditions": [
+        "and",
+        [
+            "_INCLUDE_(conditions/security-group-opens-all-ports.json)",
+            "",
+            ""
+        ],
+        [
+            "ec2.regions.id.vpcs.id.security_groups.id.rules.id.protocols.id.ports.id.security_groups.id.GroupId",
+            "equal",
+            "_GET_VALUE_AT_(ec2.regions.id.vpcs.id.security_groups.id)"
+        ]
+    ]
 }
 ```
 
@@ -157,7 +164,7 @@ will be processed. A custom finding ruleset may be specified using the
 `--ruleset` argument, as illustrated below:
 
 ```sh
-$ Suite --profile <profile> --ruleset AWSScout Suite/rules/data/rulesets/cis-02-29-2016.json
+$ scout --profile <profile> --ruleset ScoutSuite/providers/azure/rules/rulesets/cis-1.0.0.json
 ```
 
 2. The filters ruleset, which is used to compute filter data on the various
