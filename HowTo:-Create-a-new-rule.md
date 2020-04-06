@@ -205,7 +205,7 @@ would be resolved in this order:
 1. The subnet ID associated with the network interface
 2. The network ACL ID associated with the previously determined subnet ID
 
-# Type of rules
+# Type of Rules
 
 Scout Suite processes two rulesets at each run:
 
@@ -221,3 +221,5 @@ $ scout --profile <profile> --ruleset ScoutSuite/providers/azure/rules/rulesets/
 2. The filters ruleset, which is used to compute filter data on the various
 resource-specific views. There is currently no option to specify a different
 filter ruleset.
+
+For more information about rulesets, refer to https://github.com/nccgroup/ScoutSuite/wiki/Using-a-Custom-Ruleset.
