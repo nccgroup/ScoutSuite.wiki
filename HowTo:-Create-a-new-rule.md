@@ -2,6 +2,8 @@
 
 Scout Suite rules use a recursive engine and a battery of test cases, which means no Python or coding skills are necessary to create or modify a rule; however, understanding of Scout Suite's data structure may be necessary if you're starting from scratch.
 
+The https://github.com/nccgroup/ScoutSuite/blob/master/tools/format_findings.py tool can be leveraged to properly format rules.
+
 # Rule Attributes
 
 The following is a complete list of rule attributes that may be defined in the JSON rule definition:
