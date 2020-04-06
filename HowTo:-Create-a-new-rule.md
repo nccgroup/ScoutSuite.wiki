@@ -21,7 +21,7 @@ The following is a complete list of rule attributes that may be defined in the J
 
 # Minimal Rule Definition
 
-All Scout Suite rules are defined under `ScoutSuite/providers/<provider>/rules/findings/`. The following snippet is the entire definition of the `User without MFA` rule. Let's have a look at the various values that are defined to make it work:
+All rules are defined under `ScoutSuite/providers/<provider>/rules/findings/`. The following snippet is the entire definition of the AWS `User without MFA` rule (ScoutSuite/providers/aws/rules/findings/iam-user-without-mfa.json). Let's have a look at the various values that are defined to make it work:
 
 * description: A brief description of the rule, displayed on the service's dashboard.
 * path: The path to the resources for which the rule applies. `id` is used when iteration over all items in a list or dictionary should be applied.
@@ -32,17 +32,36 @@ All Scout Suite rules are defined under `ScoutSuite/providers/<provider>/rules/f
 ```json
 {
     "description": "User without MFA",
-    "path": "iam.users.id",
     "dashboard_name": "Users",
-    "conditions": [ "and",
-        [ "iam.users.id.", "withKey", "LoginProfile" ],
-        [ "iam.users.id.MFADevices", "empty", "" ]
+    "path": "iam.users.id",
+    "conditions": [
+        "and",
+        [
+            "iam.users.id.",
+            "withKey",
+            "LoginProfile"
+        ],
+        [
+            "iam.users.id.MFADevices",
+            "empty",
+            ""
+        ]
+    ],
+    "keys": [
+        "iam.users.id.name"
     ],
     "id_suffix": "mfa_enabled"
 }
 ```
 
 At the very least, these five attributes must be set when creating a new rule for Scout Suite. 
+
+## dashboard_name
+
+## id_suffix
+
+
+
 
 # Formatting of conditions
 
