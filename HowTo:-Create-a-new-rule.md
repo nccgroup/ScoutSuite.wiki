@@ -1,5 +1,22 @@
+# Scout Suite Rules
 
 Scout Suite rules use a recursive engine and a battery of test cases, which means no Python or coding skills are necessary to create or modify a rule; however, understanding of Scout Suite's data structure may be necessary if you're starting from scratch.
+
+# Rule Attributes
+
+The following is a complete list of rule attributes that may be defined in the JSON rule definition:
+
+* `description` (required): A brief description of the rule, displayed on the service's dashboard. This field allows HTML formatting.
+* `rationale`: An explanation of why the rule matters, displayed when clicking on the `+` icon in the service dashboard. This field allows HTML formatting.
+* `remediation`: Content regarding issue remediation. This field allows HTML formatting.
+* `compliance`: A list of objects explaining which compliance measure, version, and reference point to look towards to understand.
+* `references`: A list (`[]`) of URL links to reference documents for this finding.
+* `dashboard_name` (required): The human-friendly name of the resources that are checked, displayed on the service's dashboard.
+* `display_path`: The path to the parent resource that must be displayed when inspecting the rule's results. This is useful then the `path` the rule applies to differs.
+* `path` (required): The path to the resources for which the rule applies. `id` is used when iteration over all items in a list or dictionary should be applied.
+* `conditions` (required): A list of conditions that, if met, will result in the resource to be flagged.
+* `id_suffix`: If a custom HTML view has been created, this is used to enable color highlighting based on HTML IDs.
+* `class_suffix`: If a custom HTML view has been created, this is used to enable color highlighting based on HTML classes.
 
 # Minimal Scout Suite rule definition
 
@@ -146,22 +163,3 @@ $ Suite --profile <profile> --ruleset AWSScout Suite/rules/data/rulesets/cis-02-
 2. The filters ruleset, which is used to compute filter data on the various
 resource-specific views. There is currently no option to specify a different
 filter ruleset.
-
-
-# Summary
-
-We first introduced how a minium rule definition should look like, and
-introduced a variety of advanced usage throughout this article. The following is
-a complete list of rule attributes that may be defined in the JSON rule
-definition:
-
-* `description`: A brief description of the rule, displayed on the service's dashboard.
-* `rationale`: a brief explanation of why the rule matters, displayed when placing the mouse cursor over the ? icon in the service dashboard.
-* `path`: The path to the resources for which the rule applies. `id` is used when iteration over all items in a list or dictionary should be applied.
-* `display_path`: The path to the parent resource that must be displayed when inspecting the rule's results.
-* `dashboard_name`: The human-friendly name of the resources that are checked, displayed on the service's dashboard.
-* `conditions`: A list of conditions that, if met, will result in the resource to be flagged.
-* `id_suffix`: If a custom HTML view has been created, this is used to enable color highlighting.
-* `remediation`: A general set of instructions for how to fix this finding (if possible).
-* `compliance`: A list of objects explaining which compliance measure, version, and reference point to look towards to understand.
-* `references`: A list (`[]`) of URL links to reference documents for this finding.
