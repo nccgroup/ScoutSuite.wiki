@@ -88,7 +88,7 @@ This value is also set in the rule's `id_suffix` field, making it highlighted in
 
 ![id_suffix](https://user-images.githubusercontent.com/4206926/78562246-598ab700-7819-11ea-86ee-8c704d8b0aca.jpg)
 
-# Formatting of Conditions
+# Conditions Formatting
 
 As mentioned above, the `conditions` attribute is a list of conditions that must be met in order for the processing engine to flag the resource as a finding. 
 
@@ -154,7 +154,55 @@ Where the files stored under `ScoutSuite/providers/<provider>/rules/conditions/c
 }
 ```
 
-# Defining Dynamic Test Values
+# Dynamic Values
+
+## Passing Arguments
+
+A list of arguments can be passed from rulesets to rules. For example, the `ScoutSuite/providers/aws/rules/rulesets/default.json` ruleset includes the following rule:
+
+```json
+"acm-certificate-with-close-expiration-date.json": [
+    {
+        "args": [
+            "7"
+        ],
+        "enabled": true,
+        "level": "warning"
+    }
+],
+```
+
+The `ScoutSuite/providers/aws/rules/findings/acm-certificate-with-close-expiration-date.json` rule is defined as follows:
+
+```json
+{
+    "description": "ACM Certificate Expiring in Less Than _ARG_0_ Days",
+    "rationale": "Ensure that certificates which are in use are not about to expire.",
+    "dashboard_name": "Certificates",
+    "path": "acm.regions.id.certificates.id",
+    "conditions": [
+        "and",
+        [
+            "acm.regions.id.certificates.id",
+            "withKey",
+            "NotAfter"
+        ],
+        [
+            "acm.regions.id.certificates.id.NotAfter",
+            "newerThan",
+            [
+                "_ARG_0_",
+                "days"
+            ]
+        ]
+    ],
+    "id_suffix": "NotAfter"
+}
+```
+
+As can be seen in the above, the value `7` is passed as the `_ARG_0_` value, and will be dynamically replaced during rule evaluation. Any number of arguments can be passed in this way (`_ARG_0_`, `_ARG_1_`, `_ARG_2_`, etc.)
+
+## Dynamic Test Values
 
 Sometimes, it can be necessary to perform tests against dynamic values. The `_GET_VALUE_AT_` macro can help to parameterize the rule at runtime. For example, the rule defined in `ScoutSuite/providers/aws/rules/findings/ec2-security-group-opens-all-ports-to-self.json`, which flags security groups that create a virtually flat network between all instances associated with the group, is defined as follow:
 
@@ -182,7 +230,7 @@ Sometimes, it can be necessary to perform tests against dynamic values. The `_GE
 
 Notice the use of the shared condition "security-group-opens-all-ports" in this rule. The second condition checks whether one of the security group grants authorizes an EC2 security group whose ID matches the source group ID. This is enabled by the use of `_GET_VALUE_AT_`
 
-# Defining dynamic source values
+## Dynamic Source Values
 
 Some rules may require knowledge of the ID associated with different type of resources and combine them in order to fetch the right test value. Similar to test values, the `_GET_VALUE_AT_` command may be used to provide a parameterized path to the source value at runtime. For example, matching EC2 instances with network ACL configuration can be challenging for the following reasons:
 
