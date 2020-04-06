@@ -1,3 +1,5 @@
+# Scout Suite Rules
+
 Scout Suite rules use a recursive engine and a battery of test cases, which means no Python or coding skills are necessary to create or modify a rule; however, understanding of Scout Suite's data structure may be necessary if you're starting from scratch.
 
 # Rule Attributes
@@ -58,10 +60,33 @@ At the very least, these five attributes must be set when creating a new rule fo
 
 ## dashboard_name
 
+The `Users` value is displayed in the browser:
+
+![dashboard_name](https://user-images.githubusercontent.com/4206926/78562172-41b33300-7819-11ea-966f-b1c337fa1f4c.jpg)
+
 ## id_suffix
 
+The `mfa_enabled` value is set in the `ScoutSuite/output/data/html/partials/aws/services.iam.users.html` HTML partial which defines how the IAM users are displayed in the report:
 
+```html
+  <!-- IAM user partial -->
+  <script id="services.iam.users.partial" type="text/x-handlebars-template">
+    <div id="resource-name" class="list-group-item active">
+      <h4 class="list-group-item-heading">{{name}}</h4>
+    </div>
+    <div class="list-group-item">
+      <h4 class="list-group-item-heading">Information</h4>
+      <div class="list-group-item-text item-margin">Creation date: {{CreateDate}}</div>
+    </div>
+    <div class="list-group-item">
+      ...
+      <p class="list-group-item-text item-margin">Multi-Factor enabled: <span id="iam.users.{{id}}.mfa_enabled">{{has_mfa? MFADevices}}</span></p>
+...
+```
 
+This value is also set in the rule's `id_suffix` field, making it highlighted in the report:
+
+![id_suffix](https://user-images.githubusercontent.com/4206926/78562246-598ab700-7819-11ea-86ee-8c704d8b0aca.jpg)
 
 # Formatting of conditions
 
