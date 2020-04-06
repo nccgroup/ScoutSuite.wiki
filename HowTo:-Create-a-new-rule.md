@@ -23,7 +23,7 @@ The following is a complete list of rule attributes that may be defined in the J
 
 # Minimal Rule Definition
 
-All rules are defined under `ScoutSuite/providers/<provider>/rules/findings/`. The following snippet is the entire definition of the AWS `User without MFA` rule (ScoutSuite/providers/aws/rules/findings/iam-user-without-mfa.json). Let's have a look at the various values that are defined to make it work:
+All rules are defined under `ScoutSuite/providers/<provider>/rules/findings/`. The following snippet is the entire definition of the AWS `User without MFA` rule (`ScoutSuite/providers/aws/rules/findings/iam-user-without-mfa.json`). Let's have a look at the various values that are defined to make it work:
 
 * description: A brief description of the rule, displayed on the service's dashboard.
 * path: The path to the resources for which the rule applies. `id` is used when iteration over all items in a list or dictionary should be applied.
@@ -88,9 +88,11 @@ This value is also set in the rule's `id_suffix` field, making it highlighted in
 
 ![id_suffix](https://user-images.githubusercontent.com/4206926/78562246-598ab700-7819-11ea-86ee-8c704d8b0aca.jpg)
 
-# Formatting of conditions
+# Formatting of Conditions
 
-As mentioned above, the `conditions` attribute is a list of conditions that must be met in order for the processing engine to flag the resource as a finding. The basic format of a condition expression is as follow:
+As mentioned above, the `conditions` attribute is a list of conditions that must be met in order for the processing engine to flag the resource as a finding. 
+
+The basic format of a condition expression is as follow:
 
 1. The first element may be string that declares the logical operation that must be performed when combining each condition's result when multiple conditions are necessary; its value must be one of "and" or "or".
 
@@ -130,7 +132,9 @@ Note that conditions may be nested, so a more complex rule may look like the fol
 ]
 ```
 
-#### Reusing conditions in multiple findings
+All the implemented conditions can be found in https://github.com/nccgroup/ScoutSuite/blob/master/ScoutSuite/core/conditions.py.
+
+## Reusing Conditions in Multiple Findings
 
 To avoid code duplication, conditions that are used in multiple rules may be declared in standalone files and included in a rule. In this case, the definition of the rule's conditions would look as follow.
 
@@ -200,7 +204,6 @@ would be resolved in this order:
 
 1. The subnet ID associated with the network interface
 2. The network ACL ID associated with the previously determined subnet ID
-
 
 # Type of rules
 
