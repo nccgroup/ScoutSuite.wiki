@@ -10,3 +10,5 @@ docker run --rm -t \
 scoutsuite:latest \
 aws
 ```
+
+The resulting report will be written to the `$(pwd)/results` folder.
