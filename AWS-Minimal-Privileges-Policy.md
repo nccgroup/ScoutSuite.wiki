@@ -107,6 +107,7 @@ The following policy can be used to run Scout with minimal privileges:
         "kms:ListKeys",
         "lambda:ListFunctions",
         "rds:DescribeDBClusterSnapshots",
+        "rds:DescribeDBClusterSnapshotAttributes",
         "rds:DescribeDBClusters",
         "rds:DescribeDBInstances",
         "rds:DescribeDBParameterGroups",
