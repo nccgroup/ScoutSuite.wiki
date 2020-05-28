@@ -14,6 +14,7 @@
 * Advanced Usage
   * [Custom Rulesets](https://github.com/nccgroup/ScoutSuite/wiki/Using-a-Custom-Ruleset)
   * [Exceptions Files](https://github.com/nccgroup/ScoutSuite/wiki/Creating-and-Using-an-Exceptions-File)
+  * [Rate Limiting](https://github.com/nccgroup/ScoutSuite/wiki/Handling-Rate-Limiting)
   * [AWS Trusted CIDRs](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Use-with-a-list-of-trusted-CIDRs)
   * [Exporting Report Data](https://github.com/nccgroup/ScoutSuite/wiki/Exporting-and-Programmatically-Accessing-the-Report)
 * Understanding the Architecture
