@@ -1,0 +1,1 @@
+This page details two options to handle rate limiting. This is especially common for large AWS accounts.
