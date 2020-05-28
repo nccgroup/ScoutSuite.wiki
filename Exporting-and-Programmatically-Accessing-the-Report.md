@@ -20,14 +20,17 @@ Therefore, the entire data set may be used by discarding the file's first line. 
 
 # 2. Use in Python
 
-The following code snippet illustrates how one may load the Scout Suite data in a Python script, assuming this script is in the same folder as the 'Scout Suite-report' folder that contains the Scout Suite output.
+The following code snippet illustrates how one may load the Scout Suite data in a Python script (assuming that `file` is the path of the JSON report:
 
 ```python
-from ScoutSuite import AWSCONFIG
-from ScoutSuite.output.html import Scout SuiteReport
+import json
 
-report = Scout SuiteReport('<profile-name>', 'Scout Suite-report')
-config = report.jsrw.load_from_file(AWSCONFIG)
+with open(file) as f:
+    json_payload = f.readlines()
+    json_payload.pop(0)
+    json_payload = ''.join(json_payload)
+    json_file = json.loads(json_payload)
+    return json_file
 ```
 
 # 3. Use with jq
