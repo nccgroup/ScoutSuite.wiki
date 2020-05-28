@@ -15,7 +15,7 @@ You can enable or disable rules by giving the value of `true` or `false`, respec
 
 For each rule, the level (_i.e._ warning or danger) may be specified by entering either warning or danger next to the field `"level":`. This field affects the coloration of the triggered findings in order to signify varying levels of importance to the user reading the report.
 
-![image](https://user-images.githubusercontent.com/17322874/53531220-a0f42f00-3ac0-11e9-9307-bfdc265c3914.png)
+![sc_2020-05-28_13h00m18s](https://user-images.githubusercontent.com/4206926/83133491-41ca0380-a0e3-11ea-935a-dab915cc8180.png)
 
 ### Configure parameterized rules
 
