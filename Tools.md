@@ -72,11 +72,11 @@ $ python tools/process_raw_response.py -p azure -s appservice -n web_app -a subs
 GCP protobuf responses cannot be directly passed on to the script. The easiest way to get a valid value is to use the below example code, set a breakpoint and copy the value of `value`:
 
 ```python
-    def _parse_uptime_check(self, raw_uptime_check):
+def _parse_uptime_check(self, raw_uptime_check):
 
-        from google.protobuf.json_format import MessageToJson
-        value = MessageToJson(message=raw_uptime_check,
-                          preserving_proto_field_name=True)
+    from google.protobuf.json_format import MessageToJson
+    value = MessageToJson(message=raw_uptime_check,
+                      preserving_proto_field_name=True)
 ```
 
 This can then be passed on to the script.
