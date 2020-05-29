@@ -8,7 +8,7 @@ Scout handles rate limiting by implementing an incremental backoff. When the too
 
 In addition to the default behaviour, a number of optional configurations can help ensure Scout does not reach these limits.
 
-# Options
+# Additional Options
 
 The below options are available to limit the amount of requests made by Scout.
 
