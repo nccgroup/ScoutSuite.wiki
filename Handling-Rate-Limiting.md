@@ -1,16 +1,18 @@
-This page details two options to handle rate limiting. This is especially common for large AWS accounts.
+This page details how to handle rate limiting. 
+
+Request throttling is mostly an issue for AWS accounts, due to AWS' implementation of API request quotas (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/throttling.html). As AWS API request quotas are per-service and account-wide, running Scout against an account where systems exist that make frequent/numerous API requests (e.g. DevOps pipelines) can easily reach the request quota, which will result in requests failing. This may not only be an issue when attempting to complete a scan, but can also negatively impact the other systems which rely on the APIs. Consequently, avoiding reaching the request quotas is preferable.
 
 # Default Behavior
 
-Some cloud providers implement rate limiting. this is especially true for aws, who have a poor implementation (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/throttling.html). this affects all tools.
+Scout handles rate limiting by implementing an incremental backoff. When the tool detects that the cloud provider is throttling requests, it will retry these requests with incremental delays. This is often sufficient to complete a run, without hitting the quotas "too often".
 
-Scout handles rate limiting by implementing an incremental backoff. When the tool detects that the cloud provider is throttling requests, instead of attempting to make a second API call immediately, it will do so with incremental delays. In addition, a number of optional configurations can help ensure Scout does not reach these limits.
+In addition to the default behaviour, a number of optional configurations can help ensure Scout does not reach these limits.
 
 # Options
 
-The following options are available to limit 
+The below options are available to limit the amount of requests made by Scout.
 
-Limiting the workers (threads):
+Limiting the number of running threads:
 
 ```console
   --max-workers MAX_WORKERS
@@ -18,14 +20,10 @@ Limiting the workers (threads):
                         Suite (default is 10)
 ```
 
-Limiting the requests per second:
+Limiting the frequency of requests (per second):
 
 ```console
   --max-rate MAX_RATE   Maximum number of API requests per second
 ```
 
-Look at the doc to figure out adequate values https://docs.aws.amazon.com/AWSEC2/latest/APIReference/throttling.html.
-
-## Caveat
-
-It should be noted that all of the above work the same for all services, due to the architecture.
+Identifying suitable values for the above can generally be done by trial and error. For AWS, if requests to a specific service are being throttled, reviewing the quotas for the service can help define a suitable request rate (e.g. https://docs.aws.amazon.com/AWSEC2/latest/APIReference/throttling.html).
