@@ -76,7 +76,7 @@ def _parse_uptime_check(self, raw_uptime_check):
 
     from google.protobuf.json_format import MessageToJson
     value = MessageToJson(message=raw_uptime_check,
-                      preserving_proto_field_name=True)
+                          preserving_proto_field_name=True)
 ```
 
 This can then be passed on to the script.
