@@ -45,3 +45,17 @@ $ python scout.py --help
 Scout Suite is a multi-threaded tool that fetches and stores your cloud account's configuration settings in memory during runtime. It is expected that the tool will run with no issues on any modern laptop or equivalent VM. 
 
 **Note** that running Scout Suite in a VM with limited computing resources such as an AWS `t2.micro` instance is not intended and may result in the process being killed.
+
+# OSX
+
+Due to the fact that by default, OSX only allows for a small number of open file descriptors, users may get the following error:
+
+```console
+[Errno 8] nodename nor servname provided, or not known
+```
+
+A quick fix is to increase this limit with:
+
+```console
+$ ulimit -Sn 1000
+```
