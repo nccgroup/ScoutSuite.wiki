@@ -29,6 +29,7 @@ The following policy can be used to run Scout with minimal privileges:
         "dynamodb:DescribeTable",
         "dynamodb:ListBackups",
         "dynamodb:ListTables",
+        "dynamodb:ListTagsOfResource",
         "ec2:DescribeCustomerGateways",
         "ec2:DescribeFlowLogs",
         "ec2:DescribeImages",
