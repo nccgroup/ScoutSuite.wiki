@@ -9,7 +9,7 @@
       * [GCP](https://github.com/nccgroup/ScoutSuite/wiki/Google-Cloud-Platform)
       * [Aliyun](https://github.com/nccgroup/ScoutSuite/wiki/Alibaba-Cloud-(Aliyun))
       * [OCI](https://github.com/nccgroup/ScoutSuite/wiki/Oracle-Cloud-Infrastructure-(OCI))
-      * [OpenStack](https://github.com/nccgroup/ScoutSuite/wiki/OpenStack)
+      * [OpenStack](https://github.com/nccgroup/ScoutSuite/wiki/OpenStack-(coming-soon))
   * [Docker](https://github.com/nccgroup/ScoutSuite/wiki/Docker-Image)
 * Advanced Usage
   * [Custom Rulesets](https://github.com/nccgroup/ScoutSuite/wiki/Using-a-Custom-Ruleset)
