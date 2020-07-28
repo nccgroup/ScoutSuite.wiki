@@ -4,11 +4,12 @@ The following error codes are returned when executing Scout:
   - `101`: authentication failure
   - `102`: execution initialization failure
   - `103`: report initialization failure
-  - `104`: pre-processing engine failure
-  - `105`: rule engine failure
-  - `106`: display filters failure
-  - `107`: pre-processing engine failure
-  - `108`: HTML report generation failure
+  - `104`: unhandled exception during data gathering
+  - `105`: pre-processing engine failure
+  - `106`: rule engine failure
+  - `107`: display filters failure
+  - `108`: pre-processing engine failure
+  - `109`: HTML report generation failure
   - `130` when the execution was cancelled by the user
 - `2XX` when the run was able to complete but exceptions were handled
   - `200` no additional details
