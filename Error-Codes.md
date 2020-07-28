@@ -1,8 +1,14 @@
 The following error codes are returned when executing Scout:
 - `0` when everything went well
-- `1XX` when the run was unable to complete
-  - `101` if it's an authentication failure
-  - `102` if it's an execution initialization failure
+- `1XX` when the run was unable to complete:
+  - `101`: authentication failure
+  - `102`: execution initialization failure
+  - `103`: report initialization failure
+  - `104`: pre-processing engine failure
+  - `105`: rule engine failure
+  - `106`: display filters failure
+  - `107`: pre-processing engine failure
+  - `108`: HTML report generation failure
   - `130` when the execution was cancelled by the user
 - `2XX` when the run was able to complete but exceptions were handled
   - `200` no additional details
