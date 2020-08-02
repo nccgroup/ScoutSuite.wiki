@@ -95,6 +95,7 @@ The following policy can be used to run Scout with minimal privileges:
         "iam:ListGroupsForUser",
         "iam:ListInstanceProfilesForRole",
         "iam:ListMFADevices",
+        "iam:ListVirtualMFADevices",
         "iam:ListPolicies",
         "iam:ListRolePolicies",
         "iam:ListRoles",
