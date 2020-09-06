@@ -79,6 +79,8 @@ The following policy can be used to run Scout with minimal privileges:
         "elasticloadbalancing:DescribeTags",
         "elasticmapreduce:DescribeCluster",
         "elasticmapreduce:ListClusters",
+        "guardduty:GetDetector",
+        "guardduty:ListDetectors",
         "iam:GenerateCredentialReport",
         "iam:GetAccountPasswordPolicy",
         "iam:GetCredentialReport",
