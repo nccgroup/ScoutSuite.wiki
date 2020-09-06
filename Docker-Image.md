@@ -136,7 +136,8 @@ scout aws --profile scout-user01 --no-browser --report-dir /root/scout-report
 
 ## Accessing Report Data
 
-The report is stored in the directory specified with the `--report-dir` flag
+The report is stored in the directory specified with the `--report-dir` flag.
+
 *Note: if this flag is omitted, the default is to create a `scoutsuite-report` directory in the directory the user is in at the time scout is run*.
 
 ### TL;DR
