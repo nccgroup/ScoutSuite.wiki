@@ -104,6 +104,7 @@ The following policy can be used to run Scout with minimal privileges:
         "iam:ListUserPolicies",
         "iam:ListUsers",
         "iam:ListUserTags",
+        "iam:ListRoleTags",
         "kms:DescribeKey",
         "kms:GetKeyPolicy",
         "kms:GetKeyRotationStatus",
