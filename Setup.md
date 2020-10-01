@@ -4,7 +4,6 @@ Assuming access to the desired APIs has already been configured on a machine (_e
 
 Scout Suite is written in Python and supports the following versions:
 
--   3.5
 -   3.6
 -   3.7
 -   3.8
