@@ -146,6 +146,7 @@ The following policy can be used to run Scout with minimal privileges:
         "s3:GetEncryptionConfiguration",
         "s3:ListAllMyBuckets",
         "secretsmanager:ListSecrets",
+        "secretsmanager:DescribeSecret",
         "ses:GetIdentityDkimAttributes",
         "ses:GetIdentityPolicies",
         "ses:ListIdentities",
