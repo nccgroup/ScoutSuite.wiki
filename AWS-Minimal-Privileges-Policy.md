@@ -151,6 +151,8 @@ The following policy can be used to run Scout with minimal privileges:
         "ses:GetIdentityPolicies",
         "ses:ListIdentities",
         "ses:ListIdentityPolicies",
+        "ssm:DescribeParameters",
+        "ssm:GetParameters",
         "sns:GetTopicAttributes",
         "sns:ListSubscriptions",
         "sns:ListTopics",
