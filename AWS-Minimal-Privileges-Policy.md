@@ -8,6 +8,7 @@ The following policy can be used to run Scout with minimal privileges:
       "Sid": "VisualEditor0",
       "Effect": "Allow",
       "Action": [
+        "acm:DescribeCertificate",
         "acm:ListCertificates",
         "cloudformation:DescribeStacks",
         "cloudformation:GetStackPolicy",
