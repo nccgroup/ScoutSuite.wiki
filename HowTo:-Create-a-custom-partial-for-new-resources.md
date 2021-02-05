@@ -6,6 +6,8 @@ After fetching additional resources, additional work in necessary in order to be
 
 Any partial declared under ```ScoutSuite/output/data/html/partials``` will be included in the generated HTML report; however, for clarity and consistency in the code, the naming convention for files that declare partials is as follow: ```services.<service_name>(.regions.id.)(.vpcs.id).<resource_name>.html```
 
+Once the partial has been created, the path must be included in the `metadata.json` file for its appropriate provider (e.g. for [AWS](https://github.com/nccgroup/ScoutSuite/blob/master/ScoutSuite/providers/aws/metadata.json)). **Otherwise it will not be displayed in the report**.
+
 This commit diff illustrates the creation of a new file that contains a partial for Lambda functions: https://github.com/nccgroup/Scout2/commit/2c8c385433a2bf7352e185030e0e02c585bff947#diff-c8b75a167a3bc6511835229cbba0ab05
 
 
