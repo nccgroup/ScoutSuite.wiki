@@ -28,4 +28,5 @@
   * [Fetch a New Service](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-service)
   * [Display a New Resource](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-custom-partial-for-new-resources)
   * [Tools](https://github.com/nccgroup/ScoutSuite/wiki/Tools)
+* [NCC Scout](https://github.com/nccgroup/ScoutSuite/wiki/NCC-Scout)
 * [FAQ](https://github.com/nccgroup/ScoutSuite/wiki/FAQ)
