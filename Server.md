@@ -1,5 +1,5 @@
 # Server
-**# This feature has been deprecated.**
+**This feature has been deprecated.**
 ## Security
 PLEASE NOTE: Using this functionality as of now is insecure as it requires wide open CORS. An attacker could potentially use a page from a website he controls to exfiltrate the report data, even if it is not exposed.
 ## Use case
