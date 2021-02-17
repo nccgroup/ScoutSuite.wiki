@@ -1,5 +1,5 @@
 # Server
-Please note that this functionality is still highly experimental.
+This feature has been deprecated.
 ## Security
 PLEASE NOTE: Using this functionality as of now is insecure as it requires wide open CORS. An attacker could potentially use a page from a website he controls to exfiltrate the report data, even if it is not exposed.
 ## Use case
@@ -40,3 +40,4 @@ Here's an example of a full length query on Azure, the separator being translate
 - Serve the html report too on the server. This is cleaner and would simplify a lot the host/port configuration.
 - Fix SQLiteDict so it supports nested dictionnaries, which would allow reports to go up to 140TB in size.
 - Test this with heavy load to make sure it works in the intended scenario.
+~~~
