@@ -4,10 +4,6 @@
 1. [Running Scoutsuite](#running-scoutsuite)
     1. [Example Test](#example-test)
 1. [Accessing the Report](#report-access)
-1. [Cloud Provider Setup](#setup-providers)
-    1. [AWS](#setup-aws)
-    1. [Azure](#setup-azure)
-    1. [GCP](#setup-gcp)
 
 ## Overview
 
@@ -18,38 +14,35 @@ The following CLI tools are also installed:
 * **AWS (version 2)**:
 
 ~~~bash
-aws-cli/2.0.12 Python/3.7.3 Linux/4.19.76-linuxkit botocore/2.0.0dev16
+aws-cli/2.1.29 Python/3.8.8 Linux/4.19.121-linuxkit exe/x86_64.debian.10 prompt/off
 ~~~
 
 * **Azure**:  
 
 ~~~bash
-azure-cli                          2.5.1
+azure-cli                         2.20.0
 
-command-modules-nspkg              2.0.3
-core                               2.5.1
-nspkg                              3.0.4
-telemetry                          1.0.4
+core                              2.20.0
+telemetry                          1.0.6
 
 Python location '/opt/az/bin/python3'
 Extensions directory '/root/.azure/cliextensions'
 
-Python (Linux) 3.6.5 (default, Apr 30 2020, 06:22:36)
-[GCC 9.2.1 20191008]
+Python (Linux) 3.6.10 (default, Feb 26 2021, 06:44:08)
+[GCC 8.3.0]
 ~~~
 
 * **GCP**:
 
 ~~~bash
-Google Cloud SDK 291.0.0
-alpha 2020.05.01
-app-engine-python 1.9.90
-app-engine-python-extras 1.9.90
-beta 2020.05.01
-bq 2.0.57
-core 2020.05.01
-gsutil 4.50
-kubectl 2020.05.01
+Google Cloud SDK 330.0.0
+alpha 2021.02.26
+app-engine-python 1.9.91
+app-engine-python-extras 1.9.91
+beta 2021.02.26
+bq 2.0.65
+core 2021.02.26
+gsutil 4.59
 ~~~
 
 ----
