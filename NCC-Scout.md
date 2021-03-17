@@ -2,6 +2,8 @@
 
 Our self-service cloud account monitoring platform, NCC Scout, is a user-friendly SaaS providing you with the ability to constantly monitor your public cloud accounts, allowing you to check they’re configured to comply with industry best practice.
 
+[![NCC Scout](https://bcdn.screen9.com/img/p/2/p2l99r5zC2RtqeDVgZtMTQ_fg/image_2.jpg)](https://newsroom.nccgroup.com/videos/ncc-scout-freemium-111202)
+
 It features:
 
 - Persistent monitoring - so you know about changes or issues as they arise
