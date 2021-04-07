@@ -1,4 +1,5 @@
 * [Home](https://github.com/nccgroup/ScoutSuite/wiki)
+
 * Getting Started
   * [Setup](https://github.com/nccgroup/ScoutSuite/wiki/Setup)
   * [Compliance](https://github.com/nccgroup/ScoutSuite/wiki/Compliance)
@@ -30,3 +31,4 @@
   * [Tools](https://github.com/nccgroup/ScoutSuite/wiki/Tools)
 * [NCC Scout](https://github.com/nccgroup/ScoutSuite/wiki/NCC-Scout)
 * [FAQ](https://github.com/nccgroup/ScoutSuite/wiki/FAQ)
+* [Upgrade to v6-alpha](https://github.com/nccgroup/ScoutSuite/wiki/Upgrade-to-v6-alpha)
