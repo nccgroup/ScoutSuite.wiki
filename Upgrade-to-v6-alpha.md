@@ -24,6 +24,8 @@ python scout.py PROVIDER --server-only PATH_TO_JSON_REPORT_FILE.json
 
 where `PROVIDER` can be `aws`, `azure` or `gcp`. The JSON file is generated when creating a report and is located in the `scoutsuite-report` directory. 
 
+You can now access the new web report at `http://localhost:5000`.
+
 ## Starting the new frontend
 
 ## FAQ 
