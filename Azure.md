@@ -27,7 +27,7 @@ you can refer to https://docs.microsoft.com/en-us/cli/azure/authenticate-azure-c
 ##### User Credentials via Browser
 
 1. Run Scout using `--user-account-browser`
-2. Scout will provide an URL as well as access tokens which need to be provided through a browser
+2. Through a browser, choose or enter your azure account
 
 This authentication method is mostly useful for users which have MFA enabled.
 
@@ -63,7 +63,7 @@ To run Scout Suite against an Azure user with MFA enabled, there are two options
   - Run Scout with the Azure `--cli` option
 - User Browser Login
   - Run Scout with the Azure `--user-account-browser` option
-    - Scout will provide an URL as well as access tokens which need to be provided through a browser
+  - Through a browser, choose or enter your azure account
 
 ## Permissions
 
