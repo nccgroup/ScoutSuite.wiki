@@ -4,11 +4,11 @@
 
 ## Getting started
 
-1. Install ScoutSuite
+### 1. Install ScoutSuite
 
 Start by install ScoutSuite locally [via Git](https://github.com/nccgroup/ScoutSuite/wiki/Setup#via-git).
 
-2. Change to the v6-alpha branch
+### 2. Change to the v6-alpha branch
 
 ```
 git checkout v6-alpha
@@ -16,7 +16,7 @@ git checkout v6-alpha
 
 ## Starting the new server
 
-In the base directory, run the following command:
+In the base directory, run the following command to generate a report and start the server:
 
 ```
 python scout.py PROVIDER
