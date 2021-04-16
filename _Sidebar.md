@@ -31,4 +31,4 @@
   * [Tools](https://github.com/nccgroup/ScoutSuite/wiki/Tools)
 * [NCC Scout](https://github.com/nccgroup/ScoutSuite/wiki/NCC-Scout)
 * [FAQ](https://github.com/nccgroup/ScoutSuite/wiki/FAQ)
-* [Upgrade to v6-alpha](https://github.com/nccgroup/ScoutSuite/wiki/Upgrade-to-v6-alpha)
+* [Upgrade to v6-alpha](https://github.com/nccgroup/ScoutSuite/wiki/Using-the-new-V6-alpha-version)
