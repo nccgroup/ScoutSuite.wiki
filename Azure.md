@@ -73,14 +73,23 @@ Scout will require that the provided credentials have the `Reader` and `Security
 2. Grant the given user the role of Global Reader in the directory
 3. Add the user to the desired subscription, with both `Reader` and `Security Reader` roles
 
-Additionally, when running Scout with Service Principals, the following [Azure Active Directory Graph API
-application permissions](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-graph-api) is required:
+When using a ScoutSuite **V5** or below. Additionally, when running Scout with Service Principals, the following [Azure Active Directory Graph API
+application permissions](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-graph-api) are required:
 
 - `Directory.Read.All`
 
 The following screenshot shows the required configuration:
-
 ![Service Principal Directory Permissions](https://user-images.githubusercontent.com/4206926/73562458-77bfe980-445b-11ea-9041-86b6c6bd71c3.jpg)
+
+On version **V6**, since we use Microsoft Graph, when running Scout with Service Principals the following [Microsoft Graph applications permissions](https://docs.microsoft.com/en-us/graph/permissions-reference) are required:
+
+- `Directory.Read.All`
+- `Policy.Read.All`
+
+The following screenshot shows the required configuration:
+
+
+
 
 ## Options
 
