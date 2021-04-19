@@ -87,9 +87,7 @@ On version **V6**, since we use Microsoft Graph, when running Scout with Service
 - `Policy.Read.All`
 
 The following screenshot shows the required configuration:
-
-
-
+![Screen Shot 2021-04-19 at 3 42 31 PM](https://user-images.githubusercontent.com/23067852/115295831-30894b80-a128-11eb-83c8-66de42d2391b.png)
 
 ## Options
 
