@@ -21,7 +21,7 @@
 * Understanding the Architecture
   * [Overview](https://github.com/nccgroup/ScoutSuite/wiki/Architecture-overview)
   * [Resource Fetching System](https://github.com/nccgroup/ScoutSuite/wiki/Resources-fetching-system-architecture)
-  * [Client-Server Mode](https://github.com/nccgroup/ScoutSuite/wiki/Server)
+  * [[v6] Frontend](https://github.com/nccgroup/ScoutSuite/wiki/Server)
   * [Error Codes](https://github.com/nccgroup/ScoutSuite/wiki/Error-Codes)
 * How to Contribute
   * [Add Support for a New Provider](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-provider)
