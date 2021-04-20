@@ -13,9 +13,11 @@ To make it as easy as possible, all the logic to access the information and high
 
 ## 1. How to name the partial?
 
+This is the most important step. Partials are dynamically loaded (loaded at runtime) based on information given by the server. If the information doesn't match, the partial won't be loaded. 
+
 ## 2. Creating a partial
 
-We suggest you start by using of the examples below depending on your needs. 
+We suggest you start by using of the examples below depending on your needs. These basic examples should cover most of the use-cases. 
 
 ### Information only partial 
 
