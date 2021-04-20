@@ -21,7 +21,8 @@
 * Understanding the Architecture
   * [Overview](https://github.com/nccgroup/ScoutSuite/wiki/Architecture-overview)
   * [Resource Fetching System](https://github.com/nccgroup/ScoutSuite/wiki/Resources-fetching-system-architecture)
-  * [[v6] Frontend](https://github.com/nccgroup/ScoutSuite/wiki/Server)
+  * [[v6] Web Report (frontend)](https://github.com/nccgroup/ScoutSuite/wiki/Frontend-Architecture)
+  * [[v6] Local Server](https://github.com/nccgroup/ScoutSuite/wiki/Local-Server-Architecture)
   * [Error Codes](https://github.com/nccgroup/ScoutSuite/wiki/Error-Codes)
 * How to Contribute
   * [Add Support for a New Provider](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-provider)
