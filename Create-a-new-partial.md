@@ -1,12 +1,21 @@
 > ⚠️ Warning: This is WIP - See [this PR](https://github.com/nccgroup/ScoutSuite/pull/1290) for details.
 
+
+
 # What are partials?
+In the Scout Suite Web Report, a "Partial" refers to the displayed information for a particular resource. For example, a AWS s3 Bucket is considered to be a resource and the partial would define the information to display for this resource. 
 
 # Create a new partial
 
-## How to name the partial?
+Creating a new partial is pretty straightforward but it's very important to understand how to name the partial and how to read to access the informations.
 
-## Creating a parti
+To make it as easy as possible, all the logic to access the information and highlight the errors is handled outside of the partial. You can read more about the web report architecture to learn how it works.    
+
+## 1. How to name the partial?
+
+## 2. Creating a partial
+
+We suggest you start by using of the examples below depending on your needs. 
 
 ### Information only partial 
 
