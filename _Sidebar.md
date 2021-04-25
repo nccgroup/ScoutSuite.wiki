@@ -30,6 +30,7 @@
   * [Create a New Rule](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-new-rule)
   * [Fetch a New Service](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-service)
   * [[v6] Display a New Resource](https://github.com/nccgroup/ScoutSuite/wiki/Create-a-new-partial)
+     * [[v6] React develpment](https://github.com/nccgroup/ScoutSuite/wiki/React-development)
      * [[v6] Components](https://github.com/nccgroup/ScoutSuite/wiki/Frontend-React-Components)
      * [[v6] Render Functions](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Rendering-Functions)
      * [[v6] Complex partials](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Creating-complex-partials)
