@@ -55,3 +55,34 @@ Creates a tab menu. The only valid childrens are one or more `<TabPane />`.
 - `title: string` Name of the tab (required)
 - `disabled: bool` Disables a tab (usually when their is no content. 
 - `children` Tab content (required)
+
+## `<PartialValue />`
+
+Creates a tab menu. The only valid childrens are one or more `<TabPane />`. 
+
+**Example**
+```js
+<PartialValue
+  label="Value Label"
+  valuePath="path.to.value"
+  errorPath="path.to.error"
+  renderValue={valueRenderingFunction}
+  value={customValue}
+  separator
+  inline
+  className="fancy-style"
+  tooltip
+/>
+```
+
+**Props**
+- `label: string` Label of the value (required)
+- `valuePath: string` Path to the value. For nested objects, use `path.to.value` (required)
+- `value: string` Overwrites the value at `valuePath` 
+- `errorPath: string|array<string>` Path or paths to the error. For nested objects, use `path.to.error`
+- `separator: string` Overwrite the separator between `label` and the value. Default is `:`.
+- `renderValue` It takes a function to modify the rendering of the value. See [Rendering Functions](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Rendering-Functions) for more information and available functions.
+- `inline: bool` Indicates to display the value inline
+- `className: string` Adds a className to the wrapper of the value
+- `tooltip: boolean` Adds a tooltip around the value (only use when really needed)
+- `basePathOverwrite: string` Overwrite the base path to the value. This is used for [Complex Partials](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Creating-complex-partials)
