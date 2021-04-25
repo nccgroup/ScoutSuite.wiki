@@ -3,7 +3,7 @@
 
 * Getting Started
   * [Setup](https://github.com/nccgroup/ScoutSuite/wiki/Setup)
-  * [[v6] React development](https://github.com/nccgroup/ScoutSuite/wiki/React-development)
+  * [[v6] React Setup](https://github.com/nccgroup/ScoutSuite/wiki/React-development)
   * [Compliance](https://github.com/nccgroup/ScoutSuite/wiki/Compliance)
   * Configuration and Usage
       * [AWS](https://github.com/nccgroup/ScoutSuite/wiki/Amazon-Web-Services)
