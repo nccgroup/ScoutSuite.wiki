@@ -164,8 +164,3 @@ console.log(entries) // OUTPUTS: [["key1", { name: "Test1" }], ["key2", { name: 
 #### Complex lists
 
 If you need to render a list that isn't a list of strings, see the documentation on [Complex Partials](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Creating-complex-partials).
-
-***
-
-
-### 5. Add a section
