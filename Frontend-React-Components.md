@@ -86,3 +86,36 @@ Creates a tab menu. The only valid childrens are one or more `<TabPane />`.
 - `className: string` Adds a className to the wrapper of the value
 - `tooltip: boolean` Adds a tooltip around the value (only use when really needed)
 - `basePathOverwrite: string` Overwrite the base path to the value. This is used for [Complex Partials](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Creating-complex-partials)
+
+## `<PartialSection />`
+
+When some partial values are nested, for example the name value is located at `networks.xyz.subnets.0.name`, it can be useful to wrap multiple the some `<PartialValue />` in a `<PartialSection />`. 
+
+Instead of writting:
+
+```js
+<>
+  <PartialValue valuePath="networks.xyz.subnets.0.id" />
+  <PartialValue valuePath="networks.xyz.subnets.0.name" />
+</>
+```
+you can now write
+```js
+<PartialSection path="networks.xyz.subnets.0">
+  <PartialValue valuePath="id" />
+  <PartialValue valuePath="name" />
+</PartialSection>
+```
+
+**Example**
+```js
+<PartialSection
+  path="path.to.section"
+>
+  {/* Nested <PartialValue /> */}
+</PartialSection>
+```
+
+**Props**
+- `path: string` Path to object (required)
+- `children` Nested <PartialValue /> (required)
