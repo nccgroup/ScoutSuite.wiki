@@ -59,3 +59,7 @@ When a dynamic partial is loaded, the corresponding content is fetched from the 
 When a `<PartialValue />` component is defined inside a partial, we read the corresponding React Context to access the value. We also check to see if an error exists for the current key using the `path_to_issues` array. The error is then highlighted depending on its severity and a button is added to add it to the exception list. 
 
 It is important to always use the `<PartialValue />` component when rendering value as this component also contains the logic to highlight a tab if one of the sub-components has an error. 
+
+## Build pipeline
+
+We should never build the app locally. The production version of the React app is automatically built when a push is created on the `develop` branch. The output files are located in the `ScoutSuite/web_report` folder.  
