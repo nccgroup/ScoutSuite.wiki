@@ -119,3 +119,45 @@ you can now write
 **Props**
 - `path: string` Path to object (required)
 - `children` Nested <PartialValue /> (required)
+
+## `<ResourceLink />`
+
+This component should be used when linking to another resource. If the `name` prop isn't defined, it will get it from the server by using the id. 
+
+**Example**
+```js
+<ResourceLink
+  service="storage"
+  resource="buckets"
+  id="abc"
+  name="Bucket Name"
+  nameProps={{ renderData: (name) => valueOrNone(name) }}
+/>
+```
+
+**Props**
+- `service: string` Service for the resource (required)
+- `resource: string` Resource type (required)
+- `id: string` Id of the resource (required)
+- `name: string` Overwrites the name in the link
+- `nameProps: object` Additional props for the `<ResourceName />` component. 
+
+## `<ResourceName />`
+
+Fetches a name for a resource based on it's ID. 
+
+**Example**
+```js
+<ResourceName
+  service="storage"
+  resource="buckets"
+  id="abc"
+  renderData={(name) => valueOrNone(name)}
+/>
+```
+
+**Props**
+- `service: string` Service for the resource (required)
+- `resource: string` Resource type (required)
+- `id: string` Id of the resource (required)
+- `renderData: object` Function to change how the name is rendered.
