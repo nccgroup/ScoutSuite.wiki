@@ -103,10 +103,10 @@ export default PartialName;
 
 ```js
 <PartialValue
-  label="Name" # Required
-  valuePath="name" # Required
-  errorPath="name" # Optional
-  renderValue={convertBoolToEnable} # Optional
+  label="Name" // Required
+  valuePath="name" // Required
+  errorPath="name" // Optional
+  renderValue={convertBoolToEnable} // Optional
 />
 ```
 
@@ -127,10 +127,43 @@ More props are available for more complexe use cases. See [React Frontend Compon
 
 #### Simple list
 
+For a _list of strings_, you can use the `renderList` function to render automatically the list as bullet points. 
+
+```js
+// Import before the component
+import { renderList } from '../../../utils/Partials/index';
+
+// In the component
+<PartialValue
+    label="Roles"
+    valuePath="roles"
+    renderValue={renderList} />
+```
+
 #### Converting objects to lists
 
+Some of the list are returned as objects where the id is the key and the content is the values. Javascript has three useful built-in functions to convert objects to array depending on your needs:
+
+- `Object.keys(obj)` Creates an array of keys
+- `Object.values(obj)` Creates an array of values
+- `Object.entries(obj)` Create an array of "tuples" (array with two values) in the following format [key, value]
+
+Here is a small example: 
+```js
+const obj = { key1: { name: "Test1" }, key2: { name: "Test 2"}}
+
+const keys = Object.keys(obj);
+console.log(keys) // OUTPUTS: ["key1", "key2"]
+
+const values = Object.values(obj);
+console.log(values) // OUTPUTS: [{ name: "Test1" }, { name: "Test 2"}]
+
+const entries = Object.entries(obj);
+console.log(entries) // OUTPUTS: [["key1", { name: "Test1" }], ["key2", { name: "Test 2"}]]
+```
 #### Complex lists
 
+If you need to render a list that isn't a list of strings, see the documentation on [Complex Partials](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Creating-complex-partials).
 
 ***
 
