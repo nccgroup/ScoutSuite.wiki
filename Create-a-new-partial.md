@@ -9,15 +9,29 @@ In the Scout Suite Web Report, a "Partial" refers to the displayed information f
 
 Creating a new partial is pretty straightforward but it's very important to understand how to name the partial and how to read to access the informations.
 
-To make it as easy as possible, all the logic to access the information and highlight the errors is handled outside of the partial. You can read more about the web report architecture to learn how it works.    
+To make it as easy as possible, all the logic to access the information and highlight the errors is handled outside of the partial. You can read more about the web report architecture to learn how it works.   
+
+
+***
+ 
 
 ### 1. How to name the partial?
 
 This is the most important step. Partials are dynamically loaded (loaded at runtime) based on information given by the server. If the information doesn't match, the partial won't be loaded. 
 
-### 2. Creating a partial
+The name is based on the path in the `metadata.json` file. For example, if we want to add a partial for AWS S3 Buckets, the path in the [metadata.json](https://github.com/nccgroup/ScoutSuite/blob/master/ScoutSuite/providers/aws/metadata.json) file is `services.s3.buckets`. To get the partial name, you need to _remove_ the `services.` and _add_ `.id` at the end. 
 
-We suggest you start by using of the examples below depending on your needs. These basic examples should cover most of the use-cases. 
+➡️ **The transformed (valid) name is `s3.buckets.id`.**
+
+You need to create a folder with this name and an `index.js` file inside the directory of the provider located a `ScoutSuite/fontend/src/partials`. _Do not name the `.js` file directly!_ 
+
+
+***
+
+
+### 2. Creating a base partial
+
+We suggest you start by using of the examples below depending on your needs. These basic examples should cover most of the use-cases. You can copy/paste the examples in the `index.js` file you create at the previous step.  
 
 #### Information only partial 
 
@@ -81,7 +95,11 @@ const PartialName = () => {
 export default PartialName;
 ```
 
-### Add a single value
+
+***
+
+
+### 3. Add a single value
 
 ```js
 <PartialValue
@@ -92,7 +110,20 @@ export default PartialName;
 />
 ```
 
-### Add a list 
+The `PartialValue` component is used to display a value. **DO NOT RENDER VALUES DIRECTLY.** The `PartialValue` component contains the logic of checking if a value has an error and adds the color highlighting and option to add to the exception list. 
+
+The most commun props are:
+- `label` Name of the value
+- `valuePath` Path to the value to render. If it's a nested value, use the Javascript object syntax `path.to.value`.  
+- `errorPath` If the error path is different than the value path. 
+- `renderValue` It takes a function to modify the rendering of the value. See [Rendering Functions](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Rendering-Functions) for more information and available functions. 
+
+More props are available for more complexe use cases. See [React Frontend Components](https://github.com/nccgroup/ScoutSuite/wiki/Frontend-React-Components) for the complete documentation.
+
+***
+
+
+### 4. Add a list 
 
 #### Simple list
 
@@ -100,4 +131,8 @@ export default PartialName;
 
 #### Complex lists
 
-### Add a section
+
+***
+
+
+### 5. Add a section
