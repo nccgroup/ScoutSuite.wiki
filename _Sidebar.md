@@ -3,7 +3,6 @@
 
 * Getting Started
   * [Setup](https://github.com/nccgroup/ScoutSuite/wiki/Setup)
-  * [[v6] React Setup](https://github.com/nccgroup/ScoutSuite/wiki/React-development)
   * [Compliance](https://github.com/nccgroup/ScoutSuite/wiki/Compliance)
   * Configuration and Usage
       * [AWS](https://github.com/nccgroup/ScoutSuite/wiki/Amazon-Web-Services)
@@ -14,6 +13,7 @@
       * [OCI](https://github.com/nccgroup/ScoutSuite/wiki/Oracle-Cloud-Infrastructure-(OCI))
       * [OpenStack](https://github.com/nccgroup/ScoutSuite/wiki/OpenStack-(coming-soon))
   * [Docker](https://github.com/nccgroup/ScoutSuite/wiki/Docker-Image)
+  * [[v6] React Development Setup](https://github.com/nccgroup/ScoutSuite/wiki/React-development)
 * Advanced Usage
   * [Custom Rulesets](https://github.com/nccgroup/ScoutSuite/wiki/Using-a-Custom-Ruleset)
   * [Exceptions Files](https://github.com/nccgroup/ScoutSuite/wiki/Creating-and-Using-an-Exceptions-File)
