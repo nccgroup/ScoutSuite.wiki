@@ -1,6 +1,4 @@
 * [Home](https://github.com/nccgroup/ScoutSuite/wiki)
-* [[v6] Upgrade to v6-alpha](https://github.com/nccgroup/ScoutSuite/wiki/Using-the-new-V6-alpha-version)
-
 * Getting Started
   * [Setup](https://github.com/nccgroup/ScoutSuite/wiki/Setup)
   * [Compliance](https://github.com/nccgroup/ScoutSuite/wiki/Compliance)
@@ -13,7 +11,7 @@
       * [OCI](https://github.com/nccgroup/ScoutSuite/wiki/Oracle-Cloud-Infrastructure-(OCI))
       * [OpenStack](https://github.com/nccgroup/ScoutSuite/wiki/OpenStack-(coming-soon))
   * [Docker](https://github.com/nccgroup/ScoutSuite/wiki/Docker-Image)
-  * [[v6] React Development Setup](https://github.com/nccgroup/ScoutSuite/wiki/React-development)
+  * [[v6] Upgrade to v6-alpha](https://github.com/nccgroup/ScoutSuite/wiki/Using-the-new-V6-alpha-version)
 * Advanced Usage
   * [Custom Rulesets](https://github.com/nccgroup/ScoutSuite/wiki/Using-a-Custom-Ruleset)
   * [Exceptions Files](https://github.com/nccgroup/ScoutSuite/wiki/Creating-and-Using-an-Exceptions-File)
@@ -30,11 +28,12 @@
   * [Add Support for a New Provider](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-provider)
   * [Create a New Rule](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-new-rule)
   * [Fetch a New Service](https://github.com/nccgroup/ScoutSuite/wiki/Implementing-support-for-a-new-service)
+  * [[v6] React Development Setup](https://github.com/nccgroup/ScoutSuite/wiki/React-development)
   * [[v6] Display a New Resource](https://github.com/nccgroup/ScoutSuite/wiki/Create-a-new-partial)
      * [[v6] Components](https://github.com/nccgroup/ScoutSuite/wiki/Frontend-React-Components)
      * [[v6] Render Functions](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Rendering-Functions)
      * [[v6] Complex partials](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Creating-complex-partials)
-  * [[OLD] Display a New Resource](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-custom-partial-for-new-resources)
+  * [[v5] Display a New Resource](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-custom-partial-for-new-resources)
   * [Tools](https://github.com/nccgroup/ScoutSuite/wiki/Tools)
 * [NCC Scout](https://github.com/nccgroup/ScoutSuite/wiki/NCC-Scout)
 * [FAQ](https://github.com/nccgroup/ScoutSuite/wiki/FAQ)
