@@ -27,3 +27,9 @@ If you are making changes in the API related code and would like to see the debu
  log.disabled = True`
 
 This code is used to suppress all messages displayed by Flask.
+
+## Endpoints
+
+All API endpoints' path start with `/api` to distinguish frontend routing and calls to the API.
+The base path `http://localhost:5000` returns the entry point (index.html) of the frontend code.
+All tentative to connect to a non defined path returns a 404 error code if the path starts with a `/api` (eg. http://localhost:5000/api/superman) and returns the entry point of the frontend (index.html) if it doesn't start with `/api` (eg. http://localhost:5000/superman).
