@@ -33,7 +33,10 @@ The JSON file is generated when creating a report and is located in the `scoutsu
 
 You can now access the new web report at `http://localhost:5000`.
 
-It is also possible to generate a report without starting the local server by using the python `scout.py PROVIDER --report-only` command.
+It is also possible to generate a report without starting the local server by using the report-only command.
+```
+python scout.py PROVIDER --report-only
+```
 
 ## FAQ 
 
