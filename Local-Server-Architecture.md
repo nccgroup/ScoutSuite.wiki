@@ -20,11 +20,13 @@ In the default namespace, the details of every endpoint are documented with a sh
 ## Debugging
 
 If you are making changes in the API related code and would like to see the debugging information of the local server's activities, please comment out the following code in the start_api function:
-`cli = sys.modules['flask.cli']
- cli.show_server_banner = lambda *x: None
- app.logger.disabled = True
- log = logging.getLogger('werkzeug')
- log.disabled = True`
+```
+cli = sys.modules['flask.cli']
+cli.show_server_banner = lambda *x: None
+app.logger.disabled = True
+log = logging.getLogger('werkzeug')
+log.disabled = True
+```
 
 This code is used to suppress all messages displayed by Flask.
 
