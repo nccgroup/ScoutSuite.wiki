@@ -51,10 +51,7 @@ gsutil 4.59
 
 ## Running The Container
 
-There are two ways to run the ScoutSuite Docker image: 
-
-1. Grab the image from DockerHub and run it: `docker run -it rossja/ncc-scoutsuite`
-1. Build the container from this source:
+Build the container from this source:
    1. Clone the [ScoutSuite GitHub Repo](https://github.com/nccgroup/ScoutSuite)
    1. Change to the `ScoutSuite/docker` directory
    1. Run `docker-compose up --build` to create the container
