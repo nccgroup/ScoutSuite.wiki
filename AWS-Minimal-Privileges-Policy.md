@@ -19,7 +19,7 @@ The following policy can be used to run Scout with minimal privileges:
         "cloudtrail:GetTrailStatus",
         "cloudwatch:DescribeAlarms",
         "cloudfront:ListDistributions",
-        "codebuild:BatchGetPRojects",
+        "codebuild:BatchGetProjects",
         "codebuild:ListProjects",
         "cognito-identity:DescribeIdentityPool",
         "cognito-identity:ListIdentityPools",
