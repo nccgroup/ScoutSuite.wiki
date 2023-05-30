@@ -22,6 +22,8 @@ The following roles can be attached to the member used to run Scout in order to 
 - `Security Reviewer`
 - `Stackdriver Account Viewer`
 
+**NOTE: The Cloud Resource Manager API needs to be enabled for all the Projects in scope, otherwise ScoutSuite will not have visibility over any resources.**
+
 ## Execution
 
 Using a computer already configured to use gcloud command-line tool, you may use Scout using the following command:
