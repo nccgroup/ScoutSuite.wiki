@@ -33,7 +33,7 @@ aws_access_key_id = AKIA...
 aws_secret_access_key = foobar
 ```
 
-This means that, if you run a command such as `aws iam list-users`, the credentials will be read from the `default` profile. For users who interact with multiple AWS accounts, AWS allows to have profiles. This would result in a configuration file looking as follow.
+This means that, if you run a command such as `aws iam list-users`, the credentials will be read from the `default` profile. For users who interact with multiple AWS accounts, AWS allows to have profiles. This would result in a configuration file looking as follow. The config file is located in `~/.aws/credentials`.
 
 ```
 [default]
@@ -48,6 +48,12 @@ aws_secret_access_key = foobar2
 ```
 
 In this configuration, users may now run the AWS CLI and choose the pair of credentials with the `--profile <profilename>` argument, where profile name would be `profile1` or `profile2`. Similar to the AWS CLI, Scout Suite supports profiles and could be run using the credentials associated with any of these profiles.
+
+Users requiring authentication against the STS of the China region can accomplish this by adding a new profile as follows:
+```
+[profile profile1]
+region = cn-north-1
+```
 
 ### AWS Credentials File with MFA
 
