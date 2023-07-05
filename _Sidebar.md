@@ -10,6 +10,7 @@
       * [Aliyun](https://github.com/nccgroup/ScoutSuite/wiki/Alibaba-Cloud-(Aliyun))
       * [OCI](https://github.com/nccgroup/ScoutSuite/wiki/Oracle-Cloud-Infrastructure-(OCI))
       * [OpenStack](https://github.com/nccgroup/ScoutSuite/wiki/OpenStack-(coming-soon))
+      * [Kubernetes](https://github.com/nccgroup/ScoutSuite/wiki/Kubernetes)
   * [Docker](https://github.com/nccgroup/ScoutSuite/wiki/Docker-Image)
   * [[v6] Upgrade to v6-alpha](https://github.com/nccgroup/ScoutSuite/wiki/Using-the-new-V6-alpha-version)
 * Advanced Usage
