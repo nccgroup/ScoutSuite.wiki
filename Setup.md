@@ -4,9 +4,9 @@ Assuming access to the desired APIs has already been configured on a machine (_e
 
 Scout Suite is written in Python and supports the following versions:
 
--   3.6
--   3.7
--   3.8
+-   3.9
+-   3.10
+-   3.11
 
 The required libraries can be found in the
 [requirements.txt](https://github.com/nccgroup/ScoutSuite/blob/master/requirements.txt) file.
