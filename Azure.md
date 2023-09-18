@@ -70,7 +70,7 @@ To run Scout Suite against an Azure user with MFA enabled, there are two options
 Scout will require that the provided credentials have the `Reader` and `Security Reader` roles in all the subscriptions to assess:
 
 1. Create a user in the desired directory
-2. Grant the given user the role of Global Reader in the directory
+2. Grant the given user the role of `Global Reader` in the directory
 3. Add the user to the desired subscription, with both `Reader` and `Security Reader` roles
 
 ### v5
