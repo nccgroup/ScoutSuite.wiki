@@ -36,5 +36,4 @@
      * [[v6] Complex partials](https://github.com/nccgroup/ScoutSuite/wiki/Frontend:-Creating-complex-partials)
   * [[v5] Display a New Resource](https://github.com/nccgroup/ScoutSuite/wiki/HowTo:-Create-a-custom-partial-for-new-resources)
   * [Tools](https://github.com/nccgroup/ScoutSuite/wiki/Tools)
-* [NCC Scout](https://github.com/nccgroup/ScoutSuite/wiki/NCC-Scout)
 * [FAQ](https://github.com/nccgroup/ScoutSuite/wiki/FAQ)
