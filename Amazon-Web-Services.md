@@ -101,4 +101,4 @@ permissions:
 -   `ReadOnlyAccess`
 -   `SecurityAudit`
 
-You will also find a custom policy to run Scout with minimal privileges [here](https://github.com/nccgroup/ScoutSuite/wiki/AWS-Minimal-Privileges-Policy).
+You will also find a custom policy to run Scout with minimal privileges [here](https://github.com/nccgroup/ScoutSuite/blob/develop/doc/aws-minimal-permission-policy.json).
