@@ -1,5 +1,3 @@
-# Digital Ocean
-
 # Introduction
 
 Scout Suite was designed to work seamlessly on machines used to make DigitalOcean API calls through `doctl` CLI or [pydo](https://github.com/digitalocean/pydo) library.
