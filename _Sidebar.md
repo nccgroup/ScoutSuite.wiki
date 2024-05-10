@@ -4,7 +4,6 @@
   * [Compliance](https://github.com/nccgroup/ScoutSuite/wiki/Compliance)
   * Configuration and Usage
       * [AWS](https://github.com/nccgroup/ScoutSuite/wiki/Amazon-Web-Services)
-         * [Minimal Policy](https://github.com/nccgroup/ScoutSuite/wiki/AWS-Minimal-Privileges-Policy)
       * [Azure](https://github.com/nccgroup/ScoutSuite/wiki/Azure)
       * [GCP](https://github.com/nccgroup/ScoutSuite/wiki/Google-Cloud-Platform)
       * [Aliyun](https://github.com/nccgroup/ScoutSuite/wiki/Alibaba-Cloud-(Aliyun))
